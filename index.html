@@ -1,38 +1,136 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="https://telegram.org/js/telegram-web-app.js"></script><title>AnimeMotion • Studio</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script><title>AH | Mixed</title>
 <script>
 // Только для общего каталога. Никаких секретных ключей!
 const PROJECT_URL = "https://lrcjfsmurpafiihdupxb.supabase.co";
 const PUBLIC_KEY = "sb_publishable_vys1BKqwX8HCTiG7Z09W6Q_YgtVdbyX";
 </script>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:22px 16px 80px;background:#101016;color:#faf9ff;font:16px/1.45 system-ui;color-scheme:dark}
-header,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #32303f;padding-bottom:17px}
-b{font-size:20px;letter-spacing:-.8px}i{font-style:normal;color:#bc99ff}button,input,select{font:inherit;padding:12px;border:1px solid #393746;border-radius:13px;background:#24232e;color:inherit;min-width:0}
-button{cursor:pointer;font-size:14px;font-weight:600}button:disabled{opacity:.5}.primary,.on{background:#b999ff;color:#211433;border-color:transparent}
-h1{font-size:clamp(25px,4vw,37px);letter-spacing:-1px;margin:22px 0 6px}p,small,label{color:#b6b4c7;font-size:14px}p{margin:6px 0 18px}
-input,select{width:100%}label{display:block;margin:15px 0}label>*{margin-top:6px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:20px}
-article,form,.empty{background:#191922;border-radius:20px;border:1px solid #302f3e;padding:16px;overflow-wrap:anywhere}
-article{padding:0;overflow:hidden}article div{padding:14px}video{display:block;width:100%;aspect-ratio:16/9;background:black;border-radius:14px}article video{border-radius:0}
-form,#watch{max-width:700px;margin:18px auto}h3{margin:0 0 6px}#search{flex:2 1 200px}#filter{flex:1 1 125px}.empty{grid-column:1/-1;text-align:center;padding:46px 14px;background:radial-gradient(ellipse at top,#32254e,#181720 80%)}#status{color:#ffc58b;overflow-wrap:anywhere}#status:empty{display:none}.danger{color:#ffa8ab}button:focus-visible{outline:3px solid white}
-[hidden]{display:none!important}body{background:radial-gradient(ellipse at 10% 0,#28213c,transparent 420px),#101016;min-height:100vh;max-width:1320px}header{border:0}#brand{margin-right:auto}#mode{font-size:12px;color:#aaa3c0}nav{display:flex;gap:5px;overflow:auto;padding:5px;background:#181721;border-radius:16px}nav button{white-space:nowrap;flex:auto;background:transparent;border:0;color:#c8c4d9}nav .on{background:#38304f;color:#e1ceff}h1{overflow-wrap:anywhere}#grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}article{transition:border-color .2s}article:hover{border-color:#947ac4}.tile{position:relative;display:block;padding:0;width:100%;border:none;overflow:hidden;border-radius:0}.tile span{position:absolute;right:9px;bottom:9px;background:#080812ca;padding:3px 7px;border-radius:6px;font-size:12px}.tile video{pointer-events:none}.link{color:#c9aaff;padding:5px 0;border:0;background:none;text-align:left;overflow-wrap:anywhere}article h3{cursor:pointer;margin:6px 0}.side{float:right}.person{display:flex;gap:12px;align-items:center;text-align:left;overflow-wrap:anywhere}.person strong{display:grid;place-items:center;min-width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#b690fe,#5341a5);font-size:21px}.person small{display:block}#watch{max-width:940px}#player{max-height:65vh;margin-top:18px}#tagsRow,#rating{margin:14px 0}#rating button{font-size:21px;padding:5px 9px}#next{margin:18px auto;display:block}#search{flex-basis:300px}#sort{flex:1 1 130px}#count{margin:12px 0}#heading{font-size:26px}#buttons a{color:#c8adff;padding:10px}#tools{margin-top:16px}button{touch-action:manipulation}article .side{padding:7px 11px;font-size:18px}#face{margin-top:20px}@media(max-width:550px){nav button{font-size:12px;padding:11px 7px}#grid{gap:12px}#search{flex-basis:100%}#wide{font-size:12px;padding:10px}#filter,#sort{font-size:14px}} </style>
-<header><b id="brand" style="user-select:none;-webkit-user-select:none;touch-action:manipulation">▶ Anime<i>Motion</i></b><button class="primary" hidden id="admin">＋ Админка</button><button id="wide" hidden>На весь экран</button></header>
-<p id="mode"></p><div id="status" role="alert"></div>
-<main id="catalog"><nav><button id="all">Видео</button><button id="authors">Авторы</button><button id="fav">Избранное</button><button id="recent">История</button></nav><div class="row" id="face"><h1 id="label" style="margin:0;flex:1">Видеотека</h1><button id="reload">↻ Обновить</button></div><p id="count">Загрузка…</p>
-<div class="row"><input type="search" id="search" placeholder="Название, автор, тег"><select id="filter" aria-label="Категория"><option value="">Все категории</option></select><select id="sort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="name">По названию</option></select><button id="reset">Сбросить</button></div><section id="grid"></section><button hidden id="next">Показать ещё</button></main>
+<style>:root{color-scheme:dark;--bg:#0f0d17;--fg:#f6f4ff;--muted:#aaa5bd;--purple:#c2a2ff;--line:#ffffff14;--panel:#1b1828;--active:#8a52fa;--pad:clamp(14px,3vw,36px);--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{min-height:100vh;max-width:1500px;margin:auto;padding:calc(var(--top) + 12px) calc(var(--right) + var(--pad)) calc(var(--bottom) + 54px) calc(var(--left) + var(--pad));background:radial-gradient(ellipse at 77% -160px,#352253 0,transparent 515px),var(--bg);color:var(--fg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+button,input,select,a{font:inherit;color:inherit;min-width:0;touch-action:manipulation}
+button,input,select,#buttons a{border:1px solid var(--line);background:var(--panel);border-radius:13px;min-height:44px;padding:10px 14px}
+button,select,#buttons a{cursor:pointer;font-size:14px;font-weight:600}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:background .18s,transform .18s;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97)}button:disabled{opacity:.55}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex-shrink:0}
+header,.row,.titlebar,.tools,.logo,.menuHead,.deck,.byline{display:flex;align-items:center;gap:10px}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.logo{font-size:23px;letter-spacing:-1.1px;font-weight:820;gap:7px;white-space:nowrap}
+.logo i{height:20px;border-left:2px solid #aa72ff}
+.logo svg{width:34px;height:34px;margin-right:2px;stroke:none}
+.logo em{font-style:normal;color:#c1a1ff}
+#brand{background:none;border:0;padding:0;margin-right:auto}
+.icon{padding:0;width:44px;flex:none}
+#toggle,#wide,#close,#reload{border-color:transparent;background:transparent}
+#wide{font-size:0;gap:0}
+#admin,.primary{background:linear-gradient(118deg,#9359ff,#7134d7);color:#fff;border-color:#b69dff36}
+.row{flex-wrap:wrap}h1,h3,p{margin:0}
+h1{font-size:clamp(25px,3.2vw,37px);letter-spacing:-.045em;line-height:1.16}
+.titlebar{margin:clamp(22px,4vw,40px) 0 18px;justify-content:space-between}
+.titlebar>div:first-child{min-width:0;flex:1 1 115px}
+#count{font-size:13px;margin-top:5px;color:var(--muted)}
+#count button{min-height:24px}
+.deck{gap:3px}
+#columns{display:flex;gap:2px;padding:3px;border-radius:14px;background:#1f1a30;border:1px solid #ffffff10}
+#columns button{font-size:14px;border:0;min-height:38px;width:39px;border-radius:10px;padding:0;background:none;color:var(--muted);gap:4px}
+#columns button[aria-pressed=true]{color:white;background:#7b43df;box-shadow:0 3px 12px #361d64}
+#columns button svg{height:19px;width:19px}
+#columns button:last-child{width:50px;font-size:12px}
+.tools{display:grid;grid-template-columns:minmax(180px,1fr) auto auto auto;gap:9px;margin-bottom:23px}
+.find{position:relative;display:flex;align-items:center;margin:0}
+.find svg{position:absolute;left:14px;color:var(--muted)}
+#search{padding-left:44px}
+input,select{width:100%;font-size:16px;min-height:46px}
+select{font-size:14px;padding:8px 10px}
+#reset{color:var(--purple)}
+#grid{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));column-gap:clamp(10px,1.6vw,22px);row-gap:26px}
+#grid[data-cols="1"]{max-width:860px;margin:auto}
+article{min-width:0;position:relative}
+.tile{width:100%;display:block;border-radius:16px;overflow:hidden;position:relative;border:0;padding:0;aspect-ratio:16/9;background:radial-gradient(ellipse at 70% 60%,#3c225b,#1c152a)}
+video{width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:black}
+.tile video{position:absolute;inset:0;object-fit:cover;pointer-events:none;border-radius:0;background:transparent}
+.tile span{position:absolute;bottom:8px;right:9px;background:#0c081cdc;color:white;padding:3px 7px;font-size:12px;border-radius:6px;font-variant-numeric:tabular-nums}
+.tile .progress{position:absolute;left:0;bottom:0;height:4px;background:#b47eff}
+.side{position:absolute;top:8px;right:8px;border-radius:50%;width:38px;min-height:38px;background:#0b0719b8;backdrop-filter:blur(9px);padding:0}
+.side.on{color:#ceaaff;background:#37185c}
+.side.on svg{fill:currentColor}
+.caption{padding:10px 2px 0}
+.headline,.link{background:none;border:none;min-height:0;padding:0;text-align:left;display:block}
+.headline{font-size:17px;line-height:1.3;font-weight:690;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.byline{font-size:13px;margin-top:6px;flex-wrap:wrap;gap:5px 10px}
+.byline small{color:var(--muted);font-size:inherit}
+.link{font-size:inherit;color:var(--purple);max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.byline .link{padding:4px 0}
+#grid.dense .headline{font-size:14px}
+#grid.dense .byline{font-size:12px;gap:0 6px;margin-top:2px}
+#grid.dense .tile{border-radius:11px}
+#grid.dense .side{width:34px;min-height:34px;top:4px;right:4px}
+#grid.dense .side svg{width:17px}
+#grid.dense .tile span{font-size:10px;bottom:5px;right:6px}
+.person{justify-content:start;gap:12px;text-align:left;color:#eee9ff}
+.person strong{background:linear-gradient(140deg,#ab7afe,#5324b5);border-radius:50%;display:grid;place-items:center;font-size:20px;width:44px;height:44px;flex:none}
+.person small{display:block;font-weight:400;margin-top:4px}
+.person span{min-width:0}
+#grid.dense .person{flex-direction:column;text-align:center}
+#next{display:flex;margin:26px auto 0}
+.empty{grid-column:1/-1;padding:52px 20px;text-align:center;border-radius:18px;border:1px dashed #b387ff45;color:#c9c2df;background:#1c162980}
+.empty svg{display:block;margin:0 auto 14px;color:var(--purple);height:32px;width:32px}
+#watch,form{max-width:930px;margin:22px auto}
+form{max-width:660px;background:#181420;border:1px solid var(--line);border-radius:22px;padding:clamp(14px,3vw,26px)}
+form h1,#heading{margin:20px 0 10px}
+form p,form small,small,label,#watch p,#mode{color:var(--muted);font-size:14px}
+label{display:block;margin:16px 0}
+form input,form select{margin-top:5px}
+#player{max-height:64vh;object-fit:contain;margin:16px auto 20px}
+#details{display:flex;gap:8px;align-items:center}
+#rating,#tagsRow,#buttons{margin:16px 0}
+#tagsRow button{border-radius:30px;color:var(--purple);background:#251936;min-height:36px}
+#rating{gap:3px;font-size:14px}
+#rating button{padding:0;width:36px;background:none;border:none;font-size:23px;color:#615875}
+#rating button.on{color:#c6a4ff}
+#buttons a{text-decoration:none;display:flex;gap:6px;align-items:center;color:var(--purple)}
+.on{color:#edddff;background:#452970}
+.danger{color:#ff9fba}
+#status:not(:empty){margin:14px 0;background:var(--panel);border-left:3px solid var(--purple);border-radius:8px;padding:12px;font-size:14px}
+dialog{margin:0;padding:0;border:0;max-width:none;width:100%;height:100%;max-height:none;background:transparent;color:inherit}
+dialog::backdrop{background:#070410ac;backdrop-filter:blur(4px)}
+body.locked{overflow:hidden}
+aside{height:100%;width:min(340px,88vw);padding:calc(var(--top) + 12px) 16px calc(var(--bottom) + 24px) calc(16px + var(--left));background:linear-gradient(170deg,#251b3d,#14111f 39%);border-right:1px solid #b49aed30;display:flex;flex-direction:column;overflow:auto;box-shadow:10px 0 68px #0006}
+dialog[open] aside{animation:slide .22s ease-out}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.menuHead{justify-content:space-between;margin-bottom:28px}
+nav{display:grid;gap:6px}
+nav button{font-size:16px;gap:16px;justify-content:start;border:0;background:none;height:52px;color:#d0cadf}
+nav button.on{background:linear-gradient(100deg,#7841dc,#6131b6);color:white}
+#mode{margin-top:auto;padding:28px 12px 0;font-size:12px;line-height:1.75}
+@media(hover:hover){button:not(.on):hover{background-color:#332948}.link:hover,.headline:hover{background:none!important;color:#dfcaff}.tile:hover{box-shadow:0 0 0 2px #ae7bff}}
+@media(max-width:760px){.tools{grid-template-columns:1fr 1fr auto;gap:8px}.find{grid-column:1/-1}header{gap:5px}.logo{font-size:21px}.logo svg{width:30px}#grid{row-gap:18px}#admin{font-size:0;gap:0;width:42px;padding:0}.tools select{padding:7px;font-size:13px}#columns button{width:36px}.titlebar{gap:6px;flex-wrap:wrap}#reload{width:37px}}
+@media(max-width:400px){.logo{font-size:19px;gap:5px}.logo svg{width:26px}.titlebar h1{font-size:22px}#rating button{width:31px}#columns button{width:33px}.icon{width:39px}#grid.dense .person{padding:10px 4px}}
+@media(max-width:350px){.titlebar{flex-wrap:wrap}.logo svg{display:none}.tools{grid-template-columns:1fr auto}.tools select{grid-column:1}#reset{grid-column:2;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><body><svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h13M3 19h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM10 9l5 3-5 3Z"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><path d="M15 20v-1a6 5 0 0 0-12 0v1M12.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM16 4a3.5 3.5 0 0 1 0 7M17 14q5 1 5 6"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12C-1 6 6 0 12 6.5 18 0 25 6 20.5 12Z"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 4v5h5M3.5 9A9 9 0 1 1 4 16M12 7v5l3 2"/></symbol><symbol id="i-reload" viewBox="0 0 24 24"><path d="M21 4v6h-6M20.5 10A9 9 0 1 0 20 16"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M15 20v-5h5M4 15h5v5"/></symbol><symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-clear" viewBox="0 0 24 24"><path d="M5 7h14M5 17h14M9 4v6M15 14v6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v13M6 10l6 6 6-6M4 17v4h16v-4"/></symbol></svg>
+<header><button id="toggle" class="icon" title="Меню" aria-label="Меню" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu"/></svg></button><button id="brand" class="logo" aria-label="AH | Mixed — Видеотека"><svg aria-hidden="true" viewBox="0 0 36 36"><path fill="#8f50ff" d="M3 7Q3 1 9 4L31 15Q36 18 31 21L9 32Q3 35 3 29Z"/><path fill="#d7bbff" d="M11 4 25 11 18 15 11 11ZM11 32 25 25 18 21 11 25Z"/><path fill="white" d="M12 13 22 18 12 23Z"/></svg>AH<i></i><em>Mixed</em></button><button class="primary" hidden id="admin" aria-label="Админка"><svg aria-hidden="true"><use href="#i-add"/></svg>Админка</button><button id="wide" class="icon" title="На весь экран" aria-label="На весь экран" hidden><svg aria-hidden="true"><use href="#i-expand"/></svg></button></header>
+<dialog id="drawer" aria-label="Меню"><aside><div class="menuHead"><div class="logo"><svg aria-hidden="true" viewBox="0 0 36 36"><path fill="#8f50ff" d="M3 7Q3 1 9 4L31 15Q36 18 31 21L9 32Q3 35 3 29Z"/><path fill="#d7bbff" d="M11 4 25 11 18 15 11 11ZM11 32 25 25 18 21 11 25Z"/><path fill="white" d="M12 13 22 18 12 23Z"/></svg>AH<i></i><em>Mixed</em></div><button id="close" class="icon" title="Закрыть меню" aria-label="Закрыть меню" ><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<nav><button id="all" class="on"><svg aria-hidden="true"><use href="#i-video"/></svg>Видеотека</button><button id="authors"><svg aria-hidden="true"><use href="#i-people"/></svg>Авторы</button><button id="fav"><svg aria-hidden="true"><use href="#i-heart"/></svg>Избранное</button><button id="recent"><svg aria-hidden="true"><use href="#i-history"/></svg>История</button></nav><p id="mode"></p></aside></dialog>
+<div id="status" role="alert"></div>
+<main id="catalog"><div class="titlebar"><div><h1 id="label">Видеотека</h1><p id="count" aria-live="polite">Загрузка…</p></div>
+<div class="deck"><button id="reload" class="icon" title="Обновить" aria-label="Обновить" ><svg aria-hidden="true"><use href="#i-reload"/></svg></button><div id="columns" role="group" aria-label="Колонок в сетке"></div></div></div>
+<div class="tools"><label class="find"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" aria-label="Поиск" placeholder="Название, автор, тег"></label><select id="filter" aria-label="Категория"><option value="">Все категории</option></select><select id="sort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="name">По названию</option></select><button id="reset" class="icon" title="Сбросить фильтры" aria-label="Сбросить фильтры" ><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><section id="grid"></section><button hidden id="next">Показать ещё</button></main>
 <div id="studio"></div><section id="watch" hidden><button class="back">← Каталог</button><h1 id="heading"></h1><p id="details"></p><video id="player" controls playsinline></video><p id="keywords"></p><div id="tagsRow" class="row"></div><div id="rating" class="row"></div><div class="row" id="buttons"></div><p>Оценки, реакции и история хранятся на этом устройстве.</p></section>
 <script>
 const $=id=>document.getElementById(id),cloud=!!(PROJECT_URL||PUBLIC_KEY),base=PROJECT_URL.replace(/\/$/,'');
-let owner=false,expiry,db,items=[],urls=[],token='',onlyFav=false,preview='',busy=false;
+let owner=false,expiry,db,items=[],urls=[],token='',preview='',busy=false;
 const key='am2.'+(base||'local'),categories=['Анимация','Клипы','Подборки','Другое'];
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-$('mode').textContent=cloud?'Общий каталог · v0.6 · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
+$('mode').textContent=cloud?'Общий каталог · v0.7 · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
 for(const c of categories)$('filter').add(new Option(c,c));
 function msg(s=''){$('status').textContent=s;if(s)window.scrollTo(0,0)}
 function error(e){msg(e.name==='QuotaExceededError'?'Недостаточно места. Попробуй файл поменьше.':e.message||'Не удалось сохранить данные')}
 function btn(title,action,cls=''){let b=document.createElement('button');b.textContent=title;b.onclick=action;b.className=cls;return b}
-function screen(id){msg();for(const s of ['catalog','login','editor','watch'])if($(s))$(s).hidden=s!==id;
+function screen(id){closeDrawer();msg();for(const s of ['catalog','login','editor','watch'])if($(s))$(s).hidden=s!==id;
 $('admin').hidden=!owner||id!=='catalog';$('player').pause();$('preview')?.pause();window.scrollTo(0,0)}
 function clearFile(){if(preview)URL.revokeObjectURL(preview);preview='';$('preview').removeAttribute('src');$('preview').load();$('preview').style.display='none';$('size').textContent='';$('save').disabled=true}
 function home(){if(busy)return;if(owner){clearFile();$('editor').reset();$('login').reset();}screen('catalog');render()}
@@ -51,11 +149,58 @@ let rows=[];for(let offset=0;;offset+=100){
 const part=await api(table+'?select=*&order=created_at.desc,id.desc&limit=100&offset='+offset);
 rows.push(...part);if(part.length<100)break}
 urls.forEach(u=>URL.revokeObjectURL(u));urls=[];items=rows.map(r=>{let src=cloud?base+'/storage/v1/object/public/am-demo/'+r.id+'.mp4':URL.createObjectURL(r.blob);if(!cloud)urls.push(src);return {...r,src}});render()}
+const drawer=$('drawer'), opener=$('toggle'), cols=$('columns'), layoutKey='ahmixed.columns.v1';
+function openDrawer(){
+ if(busy||drawer.open)return;
+ drawer.showModal();document.body.classList.add('locked');opener.setAttribute('aria-expanded','true');
+ $('close').focus()
+}
+function closeDrawer(){if(drawer.open)drawer.close();document.body.classList.remove('locked');opener.setAttribute('aria-expanded','false')}
+opener.onclick=openDrawer;
+$('close').onclick=closeDrawer;
+drawer.onclick=e=>{if(e.target===drawer)closeDrawer()};
+drawer.oncancel=e=>{e.preventDefault();closeDrawer()};
+let edgeX,edgeY;
+drawer.addEventListener('touchstart',e=>{edgeX=e.touches[0].clientX;edgeY=e.touches[0].clientY},{passive:true});
+drawer.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(edgeX-t.clientX>65&&Math.abs(edgeY-t.clientY)<50)closeDrawer()},{passive:true});
+let choice=0;
+try{let saved=Number(localStorage.getItem(layoutKey));if(Number.isInteger(saved)&&saved>=0&&saved<=5)choice=saved}catch{}
+function layout(save=false){
+ const grid=$('grid'),width=$('catalog').clientWidth||innerWidth-28;
+ let max=width>=1060?5:width>=790?4:width>=565?3:2;
+ const auto=width>=1140?4:width>=800?3:width>=475?2:1;
+ const n=choice?Math.min(max,choice):auto;
+ grid.style.setProperty('--cols',n);grid.dataset.cols=n;
+ grid.classList.toggle('dense',width/n<236);
+ cols.replaceChildren();
+ for(let i=1;i<=max+1;i++){
+ const value=i>max?0:i,label=value?'Колонок: '+value:'Автоматически';
+ const b=btn(value?String(value):'Авто',()=>{choice=value;layout(true)});
+ b.setAttribute('aria-label',label);b.title=label;
+ b.setAttribute('aria-pressed',String(value===0?!choice:choice>0&&value===n));cols.append(b)
+ }
+ if(save)try{localStorage.setItem(layoutKey,String(choice))}catch{msg('Выбор действует до закрытия приложения')}
+}
+layout();
+window.addEventListener('resize',()=>layout());
+if(window.ResizeObserver)new ResizeObserver(()=>layout()).observe($('catalog'));
+function navigate(id){
+ if(busy)return;closeDrawer();if($('catalog').hidden)home();go(id);window.scrollTo(0,0)
+}
+$('brand').onclick=()=>navigate('all');
+const lazy=window.IntersectionObserver?new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){let video=entry.target;lazy.unobserve(video);video.src=video.dataset.src}
+},{rootMargin:'320px'}):null;
+function setIcon(el,name,label){
+ el.innerHTML='<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+ el.title=label;el.setAttribute('aria-label',label)
+}
+
 let page='all',who='',limit=12;
 const titles={all:'Видеотека',authors:'Авторы',fav:'Избранное',recent:'История'};
 function persist(){try{localStorage.setItem(key,JSON.stringify(prefs))}catch{msg('Не удалось сохранить историю')}}
 function go(id,name=''){page=id;who=name;limit=12;$('search').value=$('filter').value='';$('sort').value='new';render()}
-for(let id of Object.keys(titles))$(id).onclick=()=>go(id);
+for(let id of Object.keys(titles))$(id).onclick=()=>navigate(id);
 $('reload').onclick=async()=>{msg();$('reload').disabled=true;try{await load()}catch(e){error(e)}finally{$('reload').disabled=false}};
 $('reset').onclick=()=>go(page,who);
 $('next').onclick=()=>{limit+=12;render()};
@@ -67,26 +212,26 @@ $('label').textContent=who||titles[page];$('sort').hidden=people||page==='recent
 let rows=items.filter(v=>(!who||v.author===who)&&(page!=='fav'||prefs[v.id]?.fav)&&(page!=='recent'||prefs[v.id]?.time)&&(!cat||v.category===cat)&&(people?v.author:[v.title,v.author,v.tags].join(' ')).toLowerCase().includes(q));
 if(page==='recent')rows.sort((a,b)=>prefs[b.id].time-prefs[a.id].time);
 else if(sort==='old')rows.reverse();else if(sort==='name')rows.sort((a,b)=>a.title.localeCompare(b.title,'ru'));
-g.replaceChildren();
+lazy?.disconnect();g.replaceChildren();
 if(people){let m=new Map();for(let v of rows)m.set(v.author,(m.get(v.author)||0)+1);rows=[...m].sort((a,b)=>b[1]-a[1])}
 $('count').textContent=(people?'Авторов':'Видео')+' · '+rows.length;
 if(who)$('count').prepend(btn('← Все авторы',()=>go('authors'),'link'),'   /   ');
 $('next').hidden=rows.length<=limit;
-if(!rows.length){let d=document.createElement('div');d.className='empty';d.textContent=q||cat?'Совпадений нет. Сбрось фильтры.':page==='recent'?'Здесь появятся просмотренные видео.':page==='fav'?'Нажми ♡ на карточке, чтобы сохранить видео.':'Пока нет публикаций.';g.append(d)}
+if(!rows.length){let d=document.createElement('div');d.className='empty';d.textContent=q||cat?'Совпадений нет. Сбрось фильтры.':page==='recent'?'Здесь появятся просмотренные видео.':page==='fav'?'Нажми ♡ на карточке, чтобы сохранить видео.':'Пока нет публикаций.';d.insertAdjacentHTML('afterbegin','<svg aria-hidden="true"><use href="#i-search"/></svg>');g.append(d)}
 for(let v of rows.slice(0,limit)){
 if(people){let b=btn('',()=>go('authors',v[0]),'person');b.innerHTML='<strong></strong><span></span>';b.firstChild.textContent=v[0].slice(0,1).toUpperCase();let n=document.createElement('small');n.textContent='Видео · '+v[1];b.lastChild.append(v[0],n);g.append(b);continue}
 let a=document.createElement('article'),t=btn('',()=>watch(v),'tile');
 t.setAttribute('aria-label','Смотреть '+v.title);t.innerHTML='<video muted playsinline preload="metadata"></video><span>▶</span>';
-let p=t.firstChild;p.onloadedmetadata=()=>{if(isFinite(p.duration))t.lastChild.textContent=Math.floor(p.duration/60)+':'+String(Math.floor(p.duration%60)).padStart(2,'0')};p.src=v.src+'#t=0.1';
-let d=document.createElement('div'),h=document.createElement('h3'),m=document.createElement('small');m.textContent=v.category;h.textContent=v.title;h.onclick=()=>watch(v);
-let f=btn(prefs[v.id]?.fav?'♥':'♡',()=>change(v,'fav',true),'side');f.setAttribute('aria-label','Избранное');d.append(f,m,h,btn(v.author,()=>go('authors',v.author),'link'));a.append(t,d);g.append(a)}}
+let p=t.firstChild;p.muted=true;p.onloadedmetadata=()=>{if(isFinite(p.duration))t.lastChild.textContent=Math.floor(p.duration/60)+':'+String(Math.floor(p.duration%60)).padStart(2,'0');const pos=prefs[v.id]?.pos;if(pos>0&&p.duration>pos){const line=document.createElement('i');line.className='progress';line.style.width=(pos/p.duration*100)+'%';t.append(line)}};p.dataset.src=v.src+'#t=0.1';if(lazy)lazy.observe(p);else p.src=p.dataset.src;
+let d=document.createElement('div'),h=btn('',()=>watch(v),'headline'),m=document.createElement('small');m.textContent=v.category;h.textContent=v.title;h.onclick=()=>watch(v);
+let f=btn('',()=>change(v,'fav',true),'side');setIcon(f,'heart',prefs[v.id]?.fav?'Убрать из избранного':'В избранное');f.classList.toggle('on',!!prefs[v.id]?.fav);f.setAttribute('aria-pressed',String(!!prefs[v.id]?.fav));let by=document.createElement('div');by.className='byline';by.append(btn(v.author,()=>{go('authors',v.author);window.scrollTo(0,0)},'link'),m);d.className='caption';d.append(h,by);a.append(t,f,d);g.append(a)}}
 function change(v,k,x){let p=prefs[v.id]??={};p[k]=p[k]===x?null:x;try{localStorage.setItem(key,JSON.stringify(prefs))}catch{msg('Настройки сохранятся только до закрытия окна')}if($('watch').hidden)render();else actions(v)}
 function actions(v){stars(v);let box=$('buttons');box.replaceChildren();for(let [t,k,x] of [['Нравится','vote',1],['Не нравится','vote',-1],['♥ Сохранить','fav',true]])box.append(btn(t,()=>change(v,k,x),prefs[v.id]?.[k]===x?'on':''));
-let dl=document.createElement('a');dl.href=v.src+'?download='+encodeURIComponent(v.title+'.mp4');dl.textContent='↓ Скачать MP4';dl.target='_blank';dl.rel='noopener';box.append(dl);
+let dl=document.createElement('a');dl.href=v.src+'?download='+encodeURIComponent(v.title+'.mp4');dl.innerHTML='<svg aria-hidden="true"><use href="#i-down"/></svg>Скачать MP4';dl.target='_blank';dl.rel='noopener';box.append(dl);
 if(token)box.append(btn('Удалить',async()=>{if(!token||busy||!confirm('Удалить видео «'+v.title+'»?'))return;busy=true;try{if(cloud){await api('/storage/v1/object/am-demo','DELETE',{prefixes:[v.id+'.mp4']});await api(table+'?id=eq.'+v.id,'DELETE')}else await local('delete',v.id);await load();busy=false;home()}catch(e){error(e)}finally{busy=false}},'danger'))}
 function stars(v){
 let row=$('rating');row.replaceChildren('Моя оценка ');
-for(let i=1;i<=5;i++){let b=btn(i<=(prefs[v.id]?.stars||0)?'★':'☆',()=>change(v,'stars',i));b.setAttribute('aria-label',i+' из 5');row.append(b)}}
+for(let i=1;i<=5;i++){let b=btn(i<=(prefs[v.id]?.stars||0)?'★':'☆',()=>change(v,'stars',i));b.classList.toggle('on',i<=(prefs[v.id]?.stars||0));b.setAttribute('aria-label',i+' из 5');row.append(b)}}
 function watch(v){
 screen('watch');$('heading').textContent=v.title;
 $('details').replaceChildren(btn(v.author,()=>{home();go('authors',v.author)},'link'),' · '+v.category);
@@ -109,14 +254,14 @@ async function setupOwner(){
  if(tg.isVersionAtLeast('8.0')&&tg.requestFullscreen){
  function syncSize(){
  b.hidden=false;
- b.textContent=tg.isFullscreen?'Свернуть':'На весь экран';
+ setIcon(b,tg.isFullscreen?'shrink':'expand',tg.isFullscreen?'Свернуть':'На весь экран');
  const a=tg.safeAreaInset||{},c=tg.contentSafeAreaInset||{};
- document.body.style.paddingTop=(22+(a.top||0)+(c.top||0))+'px';
- for(const side of ['left','right'])document.body.style.setProperty('padding-'+side,(16+(a[side]||0)+(c[side]||0))+'px')
+ 
+ for(const side of ['top','bottom','left','right'])document.documentElement.style.setProperty('--'+side,((a[side]||0)+(c[side]||0))+'px')
  }
  b.onclick=()=>tg.isFullscreen?tg.exitFullscreen():tg.requestFullscreen();
  for(const ev of ['fullscreenChanged','safeAreaChanged','contentSafeAreaChanged'])tg.onEvent(ev,syncSize);
- tg.onEvent('fullscreenFailed',()=>{if(!tg.isFullscreen)b.textContent='Полный экран недоступен'});
+ tg.onEvent('fullscreenFailed',()=>{if(!tg.isFullscreen)msg('Полный экран недоступен в этом окне Telegram')});
  syncSize();if(!tg.isFullscreen)tg.requestFullscreen();
  }
  }
@@ -151,4 +296,4 @@ $('search').value=$('filter').value='';go('all');await load();busy=false;home();
 
 }
 setupOwner().catch(()=>{});
-</script></html>
+</script></body></html>
