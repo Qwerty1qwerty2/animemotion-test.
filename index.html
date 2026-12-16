@@ -2,8 +2,8 @@
 <title>AnimeMotion • Studio</title>
 <script>
 // Только для общего каталога. Никаких секретных ключей!
-const PROJECT_URL = "";
-const PUBLIC_KEY = "";
+const PROJECT_URL = "https://lrcjfsmurpafiihdupxb.supabase.co";
+const PUBLIC_KEY = "sb_publishable_vys1BKqwX8HCTiG7Z09W6Q_YgtVdbyX";
 </script>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:22px 16px 80px;background:#101016;color:#faf9ff;font:16px/1.45 system-ui;color-scheme:dark}
@@ -39,8 +39,8 @@ const $=id=>document.getElementById(id),cloud=!!(PROJECT_URL||PUBLIC_KEY),base=P
 let db,items=[],urls=[],token='',onlyFav=false,preview='',busy=false;
 const key='am2.'+(base||'local'),categories=['Анимация','Клипы','Подборки','Другое'];
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-$('mode').textContent=cloud?'Общий каталог · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
-$('hint').textContent=cloud?'Публичная публикация • MP4 до 6 МБ. Только свои нейтральные тестовые видео.':'MP4 до 100 МБ • Файл останется в памяти этого браузера. У каждого посетителя своя тестовая панель.';
+$('mode').textContent=cloud?'Общий каталог · v0.3 · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
+$('hint').textContent=cloud?'Публичная публикация • MP4 до 50 МБ. Только свои нейтральные тестовые видео.':'MP4 до 100 МБ • Файл останется в памяти этого браузера. У каждого посетителя своя тестовая панель.';
 $('save').textContent=cloud?'Опубликовать для всех':'Сохранить на устройстве';
 for(const c of categories)$('filter').add(new Option(c,c));
 function msg(s=''){$('status').textContent=s;if(s)window.scrollTo(0,0)}
@@ -60,7 +60,7 @@ if(data)headers['Content-Type']=data instanceof Blob?'video/mp4':'application/js
 const r=await fetch(base+path,{method,headers,body:data instanceof Blob?data:JSON.stringify(data)});
 if(!r.ok)throw Error('Ошибка '+r.status+'. Проверь вход, права владельца и настройки Supabase.');
 const t=await r.text();return t?JSON.parse(t):null}
-$('login').onsubmit=async e=>{e.preventDefault();try{let u=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value,password:$('pass').value});$('pass').value='';token=u.access_token;if(!await api('/rest/v1/rpc/am_owner','POST',{}))throw Error('Нет прав администратора');admin()}catch(e){token='';error(e)}};
+$('login').onsubmit=async e=>{e.preventDefault();try{let u=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value,password:$('pass').value});$('pass').value='';token=u.access_token;if(await api('/rest/v1/rpc/am_owner','POST',{})!==true)throw Error('Нет прав администратора');admin()}catch(e){token='';error(e)}};
 const storage='/storage/v1/object/am-demo/',table='/rest/v1/am_videos';
 async function load(){
 const rows=cloud?await api(table+'?select=*&order=created_at.desc&limit=100'):(await local('getAll')).sort((a,b)=>b.created_at-a.created_at);
@@ -76,7 +76,7 @@ function actions(v){let box=$('buttons');box.replaceChildren();for(let [t,k,x] o
 if(!cloud||token)box.append(btn('Удалить',async()=>{if(busy||!confirm('Удалить видео «'+v.title+'»?'))return;busy=true;try{if(cloud){await api('/storage/v1/object/am-demo','DELETE',{prefixes:[v.id+'.mp4']});await api(table+'?id=eq.'+v.id,'DELETE')}else await local('delete',v.id);await load();busy=false;home()}catch(e){error(e)}finally{busy=false}},'danger'))}
 function watch(v){screen('watch');$('heading').textContent=v.title;$('details').textContent=v.author+' · '+v.category;$('keywords').textContent=v.tags;$('player').src=v.src;actions(v)}
 $('file').onchange=()=>{clearFile();msg();let f=$('file').files[0];if(!f)return;
-if(!/\.mp4$/i.test(f.name)||!f.size||f.size>(cloud?6:100)*1000000)return msg('Выбери MP4 подходящего размера');
+if(!/\.mp4$/i.test(f.name)||!f.size||f.size>(cloud?50:100)*1000000)return msg('Выбери MP4 подходящего размера');
 $('title').value=f.name.slice(0,-4).slice(0,90);let p=$('preview');preview=URL.createObjectURL(f);p.hidden=false;p.style.display='block';p.onloadedmetadata=()=>{if(!preview||!p.videoWidth)return;$('size').textContent=(f.size/1e6).toFixed(2)+' МБ · '+p.videoWidth+' × '+p.videoHeight;$('save').disabled=false};p.onerror=()=>{if(preview){$('save').disabled=true;msg('Видео не открывается. Попробуй MP4 с H.264.')}};p.src=preview};
 $('editor').onsubmit=async e=>{e.preventDefault();if(busy||$('save').disabled)return;
 let v={id:crypto.randomUUID()};for(let k of ['title','author','category','tags'])v[k]=$(k).value.trim();
