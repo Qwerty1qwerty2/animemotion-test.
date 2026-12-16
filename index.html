@@ -16,18 +16,18 @@ input,select{width:100%}label{display:block;margin:15px 0}label>*{margin-top:6px
 article,form,.empty{background:#191922;border-radius:20px;border:1px solid #302f3e;padding:16px;overflow-wrap:anywhere}
 article{padding:0;overflow:hidden}article div{padding:14px}video{display:block;width:100%;aspect-ratio:16/9;background:black;border-radius:14px}article video{border-radius:0}
 form,#watch{max-width:700px;margin:18px auto}h3{margin:0 0 6px}#search{flex:2 1 200px}#filter{flex:1 1 125px}.empty{grid-column:1/-1;text-align:center;padding:46px 14px;background:radial-gradient(ellipse at top,#32254e,#181720 80%)}#status{color:#ffc58b;overflow-wrap:anywhere}#status:empty{display:none}.danger{color:#ffa8ab}button:focus-visible{outline:3px solid white}
-</style>
+[hidden]{display:none!important}body{background:radial-gradient(ellipse at 10% 0,#28213c,transparent 420px),#101016;min-height:100vh;max-width:1320px}header{border:0}#brand{margin-right:auto}#mode{font-size:12px;color:#aaa3c0}nav{display:flex;gap:5px;overflow:auto;padding:5px;background:#181721;border-radius:16px}nav button{white-space:nowrap;flex:auto;background:transparent;border:0;color:#c8c4d9}nav .on{background:#38304f;color:#e1ceff}h1{overflow-wrap:anywhere}#grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}article{transition:border-color .2s}article:hover{border-color:#947ac4}.tile{position:relative;display:block;padding:0;width:100%;border:none;overflow:hidden;border-radius:0}.tile span{position:absolute;right:9px;bottom:9px;background:#080812ca;padding:3px 7px;border-radius:6px;font-size:12px}.tile video{pointer-events:none}.link{color:#c9aaff;padding:5px 0;border:0;background:none;text-align:left;overflow-wrap:anywhere}article h3{cursor:pointer;margin:6px 0}.side{float:right}.person{display:flex;gap:12px;align-items:center;text-align:left;overflow-wrap:anywhere}.person strong{display:grid;place-items:center;min-width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#b690fe,#5341a5);font-size:21px}.person small{display:block}#watch{max-width:940px}#player{max-height:65vh;margin-top:18px}#tagsRow,#rating{margin:14px 0}#rating button{font-size:21px;padding:5px 9px}#next{margin:18px auto;display:block}#search{flex-basis:300px}#sort{flex:1 1 130px}#count{margin:12px 0}#heading{font-size:26px}#buttons a{color:#c8adff;padding:10px}#tools{margin-top:16px}button{touch-action:manipulation}article .side{padding:7px 11px;font-size:18px}#face{margin-top:20px}@media(max-width:550px){nav button{font-size:12px;padding:11px 7px}#grid{gap:12px}#search{flex-basis:100%}#wide{font-size:12px;padding:10px}#filter,#sort{font-size:14px}} </style>
 <header><b id="brand" style="user-select:none;-webkit-user-select:none;touch-action:manipulation">▶ Anime<i>Motion</i></b><button class="primary" hidden id="admin">＋ Админка</button><button id="wide" hidden>На весь экран</button></header>
 <p id="mode"></p><div id="status" role="alert"></div>
-<main id="catalog"><h1>Видеотека</h1><p id="count"></p>
-<div class="row"><input type="search" id="search" placeholder="Название, автор, тег"><select id="filter" aria-label="Категория"><option value="">Все категории</option></select><button id="fav">♡ Избранное</button></div><section id="grid"></section></main>
-<div id="studio"></div><section id="watch" hidden><button class="back">← Каталог</button><h1 id="heading"></h1><p id="details"></p><video id="player" controls playsinline></video><p id="keywords"></p><div class="row" id="buttons"></div></section>
+<main id="catalog"><nav><button id="all">Видео</button><button id="authors">Авторы</button><button id="fav">Избранное</button><button id="recent">История</button></nav><div class="row" id="face"><h1 id="label" style="margin:0;flex:1">Видеотека</h1><button id="reload">↻ Обновить</button></div><p id="count">Загрузка…</p>
+<div class="row"><input type="search" id="search" placeholder="Название, автор, тег"><select id="filter" aria-label="Категория"><option value="">Все категории</option></select><select id="sort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="name">По названию</option></select><button id="reset">Сбросить</button></div><section id="grid"></section><button hidden id="next">Показать ещё</button></main>
+<div id="studio"></div><section id="watch" hidden><button class="back">← Каталог</button><h1 id="heading"></h1><p id="details"></p><video id="player" controls playsinline></video><p id="keywords"></p><div id="tagsRow" class="row"></div><div id="rating" class="row"></div><div class="row" id="buttons"></div><p>Оценки, реакции и история хранятся на этом устройстве.</p></section>
 <script>
 const $=id=>document.getElementById(id),cloud=!!(PROJECT_URL||PUBLIC_KEY),base=PROJECT_URL.replace(/\/$/,'');
 let owner=false,expiry,db,items=[],urls=[],token='',onlyFav=false,preview='',busy=false;
 const key='am2.'+(base||'local'),categories=['Анимация','Клипы','Подборки','Другое'];
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-$('mode').textContent=cloud?'Общий каталог · v0.5.1 · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
+$('mode').textContent=cloud?'Общий каталог · v0.6 · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
 for(const c of categories)$('filter').add(new Option(c,c));
 function msg(s=''){$('status').textContent=s;if(s)window.scrollTo(0,0)}
 function error(e){msg(e.name==='QuotaExceededError'?'Недостаточно места. Попробуй файл поменьше.':e.message||'Не удалось сохранить данные')}
@@ -47,18 +47,54 @@ if(!r.ok)throw Error('Ошибка '+r.status+'. Проверь вход, пра
 const t=await r.text();return t?JSON.parse(t):null}
 const storage='/storage/v1/object/am-demo/',table='/rest/v1/am_videos';
 async function load(){
-const rows=cloud?await api(table+'?select=*&order=created_at.desc&limit=100'):(await local('getAll')).sort((a,b)=>b.created_at-a.created_at);
+let rows=[];for(let offset=0;;offset+=100){
+const part=await api(table+'?select=*&order=created_at.desc,id.desc&limit=100&offset='+offset);
+rows.push(...part);if(part.length<100)break}
 urls.forEach(u=>URL.revokeObjectURL(u));urls=[];items=rows.map(r=>{let src=cloud?base+'/storage/v1/object/public/am-demo/'+r.id+'.mp4':URL.createObjectURL(r.blob);if(!cloud)urls.push(src);return {...r,src}});render()}
-function render(){let q=$('search').value.toLowerCase().trim(),cat=$('filter').value,g=$('grid');g.replaceChildren();
-let rows=items.filter(v=>(!onlyFav||prefs[v.id]?.fav)&&(!cat||v.category===cat)&&[v.title,v.author,v.tags].join(' ').toLowerCase().includes(q));
-$('count').textContent='Найдено видео · '+rows.length;
-if(!rows.length){let d=document.createElement('div');d.className='empty';d.textContent=items.length?'Ничего не найдено. Попробуй изменить фильтры.':'В каталоге пока нет видео. ';if(token&&!items.length)d.append(btn('＋ Добавить первое видео',admin,'primary'));g.append(d)}
-for(let v of rows){let a=document.createElement('article');a.innerHTML='<video muted playsinline preload="metadata"></video><div><h3></h3><p></p></div>';a.querySelector('video').src=v.src+'#t=0.1';a.querySelector('video').onclick=()=>watch(v);a.querySelector('h3').textContent=v.title;a.querySelector('p').textContent=v.author+' · '+v.category;a.querySelector('div').append(btn('▶ Смотреть',()=>watch(v)),btn(prefs[v.id]?.fav?'♥':'♡',()=>change(v,'fav',true)));g.append(a)}}
-$('search').oninput=render;$('filter').onchange=render;$('fav').onclick=()=>{onlyFav=!onlyFav;$('fav').classList.toggle('on',onlyFav);render()};
+let page='all',who='',limit=12;
+const titles={all:'Видеотека',authors:'Авторы',fav:'Избранное',recent:'История'};
+function persist(){try{localStorage.setItem(key,JSON.stringify(prefs))}catch{msg('Не удалось сохранить историю')}}
+function go(id,name=''){page=id;who=name;limit=12;$('search').value=$('filter').value='';$('sort').value='new';render()}
+for(let id of Object.keys(titles))$(id).onclick=()=>go(id);
+$('reload').onclick=async()=>{msg();$('reload').disabled=true;try{await load()}catch(e){error(e)}finally{$('reload').disabled=false}};
+$('reset').onclick=()=>go(page,who);
+$('next').onclick=()=>{limit+=12;render()};
+$('search').oninput=$('sort').onchange=$('filter').onchange=()=>{limit=12;render()};
+function render(){
+let g=$('grid'),q=$('search').value.toLowerCase().trim(),cat=$('filter').value,sort=$('sort').value,people=page==='authors'&&!who;
+for(let id of Object.keys(titles))$(id).classList.toggle('on',id===page);
+$('label').textContent=who||titles[page];$('sort').hidden=people||page==='recent';$('search').placeholder=people?'Поиск автора':'Название, автор, тег';
+let rows=items.filter(v=>(!who||v.author===who)&&(page!=='fav'||prefs[v.id]?.fav)&&(page!=='recent'||prefs[v.id]?.time)&&(!cat||v.category===cat)&&(people?v.author:[v.title,v.author,v.tags].join(' ')).toLowerCase().includes(q));
+if(page==='recent')rows.sort((a,b)=>prefs[b.id].time-prefs[a.id].time);
+else if(sort==='old')rows.reverse();else if(sort==='name')rows.sort((a,b)=>a.title.localeCompare(b.title,'ru'));
+g.replaceChildren();
+if(people){let m=new Map();for(let v of rows)m.set(v.author,(m.get(v.author)||0)+1);rows=[...m].sort((a,b)=>b[1]-a[1])}
+$('count').textContent=(people?'Авторов':'Видео')+' · '+rows.length;
+if(who)$('count').prepend(btn('← Все авторы',()=>go('authors'),'link'),'   /   ');
+$('next').hidden=rows.length<=limit;
+if(!rows.length){let d=document.createElement('div');d.className='empty';d.textContent=q||cat?'Совпадений нет. Сбрось фильтры.':page==='recent'?'Здесь появятся просмотренные видео.':page==='fav'?'Нажми ♡ на карточке, чтобы сохранить видео.':'Пока нет публикаций.';g.append(d)}
+for(let v of rows.slice(0,limit)){
+if(people){let b=btn('',()=>go('authors',v[0]),'person');b.innerHTML='<strong></strong><span></span>';b.firstChild.textContent=v[0].slice(0,1).toUpperCase();let n=document.createElement('small');n.textContent='Видео · '+v[1];b.lastChild.append(v[0],n);g.append(b);continue}
+let a=document.createElement('article'),t=btn('',()=>watch(v),'tile');
+t.setAttribute('aria-label','Смотреть '+v.title);t.innerHTML='<video muted playsinline preload="metadata"></video><span>▶</span>';
+let p=t.firstChild;p.onloadedmetadata=()=>{if(isFinite(p.duration))t.lastChild.textContent=Math.floor(p.duration/60)+':'+String(Math.floor(p.duration%60)).padStart(2,'0')};p.src=v.src+'#t=0.1';
+let d=document.createElement('div'),h=document.createElement('h3'),m=document.createElement('small');m.textContent=v.category;h.textContent=v.title;h.onclick=()=>watch(v);
+let f=btn(prefs[v.id]?.fav?'♥':'♡',()=>change(v,'fav',true),'side');f.setAttribute('aria-label','Избранное');d.append(f,m,h,btn(v.author,()=>go('authors',v.author),'link'));a.append(t,d);g.append(a)}}
 function change(v,k,x){let p=prefs[v.id]??={};p[k]=p[k]===x?null:x;try{localStorage.setItem(key,JSON.stringify(prefs))}catch{msg('Настройки сохранятся только до закрытия окна')}if($('watch').hidden)render();else actions(v)}
-function actions(v){let box=$('buttons');box.replaceChildren();for(let [t,k,x] of [['Нравится','vote',1],['Не нравится','vote',-1],['♥ Сохранить','fav',true]])box.append(btn(t,()=>change(v,k,x),prefs[v.id]?.[k]===x?'on':''));
+function actions(v){stars(v);let box=$('buttons');box.replaceChildren();for(let [t,k,x] of [['Нравится','vote',1],['Не нравится','vote',-1],['♥ Сохранить','fav',true]])box.append(btn(t,()=>change(v,k,x),prefs[v.id]?.[k]===x?'on':''));
+let dl=document.createElement('a');dl.href=v.src+'?download='+encodeURIComponent(v.title+'.mp4');dl.textContent='↓ Скачать MP4';dl.target='_blank';dl.rel='noopener';box.append(dl);
 if(token)box.append(btn('Удалить',async()=>{if(!token||busy||!confirm('Удалить видео «'+v.title+'»?'))return;busy=true;try{if(cloud){await api('/storage/v1/object/am-demo','DELETE',{prefixes:[v.id+'.mp4']});await api(table+'?id=eq.'+v.id,'DELETE')}else await local('delete',v.id);await load();busy=false;home()}catch(e){error(e)}finally{busy=false}},'danger'))}
-function watch(v){screen('watch');$('heading').textContent=v.title;$('details').textContent=v.author+' · '+v.category;$('keywords').textContent=v.tags;$('player').src=v.src;actions(v)}
+function stars(v){
+let row=$('rating');row.replaceChildren('Моя оценка ');
+for(let i=1;i<=5;i++){let b=btn(i<=(prefs[v.id]?.stars||0)?'★':'☆',()=>change(v,'stars',i));b.setAttribute('aria-label',i+' из 5');row.append(b)}}
+function watch(v){
+screen('watch');$('heading').textContent=v.title;
+$('details').replaceChildren(btn(v.author,()=>{home();go('authors',v.author)},'link'),' · '+v.category);
+$('tagsRow').replaceChildren();for(let tag of v.tags.split(',').map(t=>t.trim()).filter(Boolean))$('tagsRow').append(btn('#'+tag,()=>{home();go('all');$('search').value=tag;render()}));
+const p=$('player');p.src=v.src;p.onplay=()=>{let a=prefs[v.id]??={};a.time=Date.now();persist()};
+p.onloadedmetadata=()=>{let pos=prefs[v.id]?.pos;if(pos>3&&pos<p.duration-3)p.currentTime=pos};
+p.ontimeupdate=()=>{if(!p.paused&&prefs[v.id]){let a=prefs[v.id];if(Math.abs((a.pos||0)-p.currentTime)>3){a.pos=p.currentTime;persist()}}};
+p.onended=()=>{if(prefs[v.id]){prefs[v.id].pos=0;persist()}};actions(v)}
 (async()=>{if(!cloud){db=await new Promise((ok,no)=>{let r=indexedDB.open('AnimeMotionStudio2',1);r.onupgradeneeded=()=>r.result.createObjectStore('videos',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 else if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base)||!PUBLIC_KEY.startsWith('sb_publishable_'))throw Error('Проверь Project URL и Publishable key');
 await load()})().catch(error)
@@ -87,7 +123,7 @@ async function setupOwner(){
  }catch{}
 
  const uid=tg?.initDataUnsafe?.user?.id;
- if(uid)$('mode').textContent+=' · Мой ID '+uid;
+ if(false&&uid)$('mode').textContent+=' · Мой ID '+uid;
  if(!tg?.initData)return;
  const r=await fetch(base+'/functions/v1/am-owner',{method:'POST',headers:{apikey:PUBLIC_KEY,'Content-Type':'text/plain'},body:tg.initData});
  if(!r.ok)return;
@@ -111,7 +147,7 @@ let v={id:crypto.randomUUID()};for(let k of ['title','author','category','tags']
 if(!v.title||!v.author)return msg('Заполни название и автора');
 let f=$('file').files[0];busy=true;for(let el of $('editor').elements)el.disabled=true;msg('Сохраняю видео…');
 try{if(cloud){await api(storage+v.id+'.mp4','POST',f);try{await api(table,'POST',v)}catch(err){throw Error(err.message+' Проверь файл в Storage: '+v.id+'.mp4')}}else await local('put',{...v,created_at:Date.now(),blob:f.slice(0,f.size,'video/mp4')});
-$('search').value=$('filter').value='';onlyFav=false;$('fav').classList.remove('on');await load();busy=false;home();msg(cloud?'Видео опубликовано':'Видео сохранено на этом устройстве')}catch(err){error(err)}finally{busy=false;for(let el of $('editor').elements)el.disabled=false;$('save').disabled=!preview}};
+$('search').value=$('filter').value='';go('all');await load();busy=false;home();msg(cloud?'Видео опубликовано':'Видео сохранено на этом устройстве')}catch(err){error(err)}finally{busy=false;for(let el of $('editor').elements)el.disabled=false;$('save').disabled=!preview}};
 
 }
 setupOwner().catch(()=>{});
