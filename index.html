@@ -1,224 +1,90 @@
-
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AnimeMotion</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#101019;color:#f5f3ff;
-font-family:Arial,sans-serif;padding-bottom:75px}
-header{padding:20px 16px;background:#171522;
-display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:800;color:#bd8aff}
-.user{font-size:13px;color:#b9b4c9}
-.search{padding:15px 16px}
-input{width:100%;padding:14px;border-radius:12px;
-border:1px solid #353047;background:#211e2d;color:white;
-font-size:15px}
-h2{font-size:19px;margin:10px 16px}
-.categories{display:flex;gap:8px;overflow:auto;padding:8px 16px}
-.cat{border:0;border-radius:20px;padding:9px 15px;
-background:#292537;color:#ddd;white-space:nowrap}
-.cat.active{background:#9b59e8;color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:#1c1928;border-radius:13px;overflow:hidden}
-.poster{height:125px;display:flex;align-items:center;
-justify-content:center;font-size:36px;
-background:linear-gradient(135deg,#43245f,#171c39)}
-.info{padding:10px}
-.name{font-size:14px;font-weight:bold;margin-bottom:6px}
-.meta{font-size:11px;color:#aaa}
-.actions{display:flex;justify-content:space-between;
-padding-top:10px;font-size:12px}
-button{cursor:pointer}
-.actions button{background:none;border:0;color:#cbb7e8}
-nav{position:fixed;bottom:0;left:0;right:0;
-background:#191624;border-top:1px solid #332d42;
-display:flex;justify-content:space-around;padding:13px 4px}
-nav button{background:none;border:0;color:#bcb3cd;font-size:12px}
-nav button.active{color:#c18aff}
-#viewer{display:none;padding:16px}
-video{width:100%;border-radius:12px;background:black}
-.back{background:#30283f;color:white;border:0;
-padding:10px 14px;border-radius:9px;margin-bottom:15px}
-.description{color:#bcb4ca;font-size:13px;line-height:1.5}
-.empty{padding:35px;text-align:center;color:#aaa}
-</style>
-</head>
-<body>
-<header>
- <div class="logo">✦ AnimeMotion</div>
- <div class="user" id="user">Гость</div>
-</header>
-
-<main id="home">
- <div class="search">
-  <input id="search" placeholder="Поиск видео, авторов, тегов...">
- </div>
- <h2>Категории</h2>
- <div class="categories" id="categories">
-  <button class="cat active" data-cat="Все">Все</button>
-  <button class="cat" data-cat="Анимация">Анимация</button>
-  <button class="cat" data-cat="Клипы">Клипы</button>
-  <button class="cat" data-cat="Подборки">Подборки</button>
- </div>
- <h2 id="sectionTitle">Популярное</h2>
- <div class="grid" id="grid"></div>
-</main>
-
-<section id="viewer">
- <button class="back" onclick="closeVideo()">← Назад</button>
- <video id="player" controls playsinline></video>
- <h2 id="videoTitle"></h2>
- <p class="description" id="videoDescription"></p>
- <p class="meta" id="videoAuthor"></p>
- <div class="actions">
-  <button onclick="vote('like')">♡ Нравится <span id="likes">0</span></button>
-  <button onclick="vote('dislike')">Не нравится</button>
-  <button onclick="saveVideo()">☆ Сохранить</button>
- </div>
-</section>
-
-<nav>
- <button class="active" onclick="showHome()">⌂<br>Главная</button>
- <button onclick="showFavorites()">☆<br>Избранное</button>
- <button onclick="showHome()">⌕<br>Поиск</button>
- <button onclick="showProfile()">☻<br>Профиль</button>
-</nav>
-
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnimeMotion • Studio</title>
 <script>
-const tg = window.Telegram?.WebApp;
-tg?.ready();
-tg?.expand();
-
-if(tg?.initDataUnsafe?.user){
- const u=tg.initDataUnsafe.user;
- document.getElementById('user').textContent =
- u.first_name || 'Пользователь';
-}
-
-const videos=[
- {id:1,title:'Демонстрационная анимация 01',
- author:'Demo Studio',category:'Анимация',
- tags:'anime animation demo',duration:'00:30',
- poster:'🌌'},
- {id:2,title:'Демонстрационная анимация 02',
- author:'Anime Creator',category:'Клипы',
- tags:'anime clip demo',duration:'00:30',
- poster:'🌙'},
- {id:3,title:'Демонстрационная подборка',
- author:'Motion Lab',category:'Подборки',
- tags:'anime collection',duration:'00:30',
- poster:'✨'},
- {id:4,title:'Тестовый видеоролик',
- author:'Demo Studio',category:'Анимация',
- tags:'animation test',duration:'00:30',
- poster:'🎬'}
-];
-
-let currentCategory='Все';
-let currentVideo=null;
-let favorites=JSON.parse(localStorage.getItem('favorites')||'[]');
-let likes={};
-
-function render(list=videos){
- const grid=document.getElementById('grid');
- grid.innerHTML='';
- if(!list.length){
-  grid.innerHTML='<div class="empty">Видео не найдены</div>';
-  return;
- }
- list.forEach(v=>{
-  const card=document.createElement('div');
-  card.className='card';
-  card.innerHTML=`
-   <div class="poster">${v.poster}</div>
-   <div class="info">
-    <div class="name"></div>
-    <div class="meta"></div>
-    <div class="actions">
-     <button>▶ Смотреть</button>
-     <button>☆ ${favorites.includes(v.id)?'Сохранено':'В избранное'}</button>
-    </div>
-   </div>`;
-  card.querySelector('.name').textContent=v.title;
-  card.querySelector('.meta').textContent=v.author+' · '+v.duration;
-  card.querySelector('.actions button:first-child').onclick=()=>openVideo(v.id);
-  card.querySelector('.actions button:last-child').onclick=()=>toggleFavorite(v.id);
-  grid.appendChild(card);
- });
-}
-
-function openVideo(id){
- currentVideo=videos.find(v=>v.id===id);
- document.getElementById('home').style.display='none';
- document.getElementById('viewer').style.display='block';
- document.getElementById('videoTitle').textContent=currentVideo.title;
- document.getElementById('videoAuthor').textContent='Автор: '+currentVideo.author;
- document.getElementById('videoDescription').textContent=
- 'Демонстрационная страница видео AnimeMotion.';
- document.getElementById('likes').textContent=likes[id]||0;
- const player=document.getElementById('player');
- player.src='https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
- player.load();
- window.scrollTo(0,0);
-}
-function closeVideo(){
- document.getElementById('player').pause();
- document.getElementById('viewer').style.display='none';
- document.getElementById('home').style.display='block';
-}
-function vote(type){
- if(!currentVideo)return;
- if(type==='like'){
-  likes[currentVideo.id]=(likes[currentVideo.id]||0)+1;
-  document.getElementById('likes').textContent=likes[currentVideo.id];
- }
-}
-function toggleFavorite(id){
- favorites=favorites.includes(id)?
- favorites.filter(x=>x!==id):[...favorites,id];
- localStorage.setItem('favorites',JSON.stringify(favorites));
- render();
-}
-function saveVideo(){
- if(currentVideo)toggleFavorite(currentVideo.id);
-}
-function showHome(){
- closeVideo();
- document.getElementById('sectionTitle').textContent='Популярное';
- render();
-}
-function showFavorites(){
- closeVideo();
- document.getElementById('sectionTitle').textContent='Избранное';
- render(videos.filter(v=>favorites.includes(v.id)));
-}
-function showProfile(){
- alert('Тестовый профиль. Авторизация будет добавлена позже.');
-}
-document.getElementById('search').addEventListener('input',e=>{
- const q=e.target.value.toLowerCase();
- render(videos.filter(v=>
- (currentCategory==='Все'||v.category===currentCategory)&&
- (v.title+' '+v.author+' '+v.tags).toLowerCase().includes(q)
- ));
-});
-document.getElementById('categories').addEventListener('click',e=>{
- if(!e.target.matches('.cat'))return;
- document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
- e.target.classList.add('active');
- currentCategory=e.target.dataset.cat;
- const q=document.getElementById('search').value.toLowerCase();
- render(videos.filter(v=>
- (currentCategory==='Все'||v.category===currentCategory)&&
- (v.title+' '+v.author+' '+v.tags).toLowerCase().includes(q)
- ));
-});
-render();
+// Только для общего каталога. Никаких секретных ключей!
+const PROJECT_URL = "";
+const PUBLIC_KEY = "";
 </script>
-</body>
-</html>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:22px 16px 80px;background:#101016;color:#faf9ff;font:16px/1.45 system-ui;color-scheme:dark}
+header,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #32303f;padding-bottom:17px}
+b{font-size:20px;letter-spacing:-.8px}i{font-style:normal;color:#bc99ff}button,input,select{font:inherit;padding:12px;border:1px solid #393746;border-radius:13px;background:#24232e;color:inherit;min-width:0}
+button{cursor:pointer;font-size:14px;font-weight:600}button:disabled{opacity:.5}.primary,.on{background:#b999ff;color:#211433;border-color:transparent}
+h1{font-size:clamp(25px,4vw,37px);letter-spacing:-1px;margin:22px 0 6px}p,small,label{color:#b6b4c7;font-size:14px}p{margin:6px 0 18px}
+input,select{width:100%}label{display:block;margin:15px 0}label>*{margin-top:6px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:20px}
+article,form,.empty{background:#191922;border-radius:20px;border:1px solid #302f3e;padding:16px;overflow-wrap:anywhere}
+article{padding:0;overflow:hidden}article div{padding:14px}video{display:block;width:100%;aspect-ratio:16/9;background:black;border-radius:14px}article video{border-radius:0}
+form,#watch{max-width:700px;margin:18px auto}h3{margin:0 0 6px}#search{flex:2 1 200px}#filter{flex:1 1 125px}.empty{grid-column:1/-1;text-align:center;padding:46px 14px;background:radial-gradient(ellipse at top,#32254e,#181720 80%)}#status{color:#ffc58b;overflow-wrap:anywhere}#status:empty{display:none}.danger{color:#ffa8ab}button:focus-visible{outline:3px solid white}
+</style>
+<header><b>▶ Anime<i>Motion</i></b><button class="primary" id="admin">＋ Админка</button></header>
+<p id="mode"></p><div id="status" role="alert"></div>
+<main id="catalog"><h1>Видеотека</h1><p id="count"></p>
+<div class="row"><input type="search" id="search" placeholder="Название, автор, тег"><select id="filter" aria-label="Категория"><option value="">Все категории</option></select><button id="fav">♡ Избранное</button></div><section id="grid"></section></main>
+<form hidden id="login"><button type="button" class="back">← Каталог</button><h1>Вход администратора</h1>
+<label>Почта<input id="email" type="email" required autocomplete="username"></label><label>Пароль<input type="password" id="pass" required autocomplete="current-password"></label><button class="primary">Войти</button></form>
+<form hidden id="editor"><div class="row"><button type="button" class="back">← Каталог</button><button type="button" id="logout" hidden>Выйти</button></div>
+<h1>Добавить видео</h1><p id="hint"></p>
+<label>Выбрать видео<input required type="file" id="file" accept="video/mp4,.mp4"></label>
+<video hidden style="display:none" controls playsinline id="preview"></video>
+<small id="size"></small>
+<label>Название<input maxlength="90" id="title" required></label>
+<label>Автор<input maxlength="70" id="author" required placeholder="Псевдоним автора"></label>
+<label>Категория<select id="category"><option>Анимация</option><option>Клипы</option><option>Подборки</option><option>Другое</option></select></label>
+<label>Теги через запятую<input maxlength="240" id="tags" placeholder="ночь, город"></label>
+<button class="primary" id="save" disabled>Добавить в каталог</button></form>
+<section id="watch" hidden><button class="back">← Каталог</button><h1 id="heading"></h1><p id="details"></p><video id="player" controls playsinline></video><p id="keywords"></p><div class="row" id="buttons"></div></section>
+<script>
+const $=id=>document.getElementById(id),cloud=!!(PROJECT_URL||PUBLIC_KEY),base=PROJECT_URL.replace(/\/$/,'');
+let db,items=[],urls=[],token='',onlyFav=false,preview='',busy=false;
+const key='am2.'+(base||'local'),categories=['Анимация','Клипы','Подборки','Другое'];
+let prefs={};try{prefs=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+$('mode').textContent=cloud?'Общий каталог · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
+$('hint').textContent=cloud?'Публичная публикация • MP4 до 6 МБ. Только свои нейтральные тестовые видео.':'MP4 до 100 МБ • Файл останется в памяти этого браузера. У каждого посетителя своя тестовая панель.';
+$('save').textContent=cloud?'Опубликовать для всех':'Сохранить на устройстве';
+for(const c of categories)$('filter').add(new Option(c,c));
+function msg(s=''){$('status').textContent=s;if(s)window.scrollTo(0,0)}
+function error(e){msg(e.name==='QuotaExceededError'?'Недостаточно места. Попробуй файл поменьше.':e.message||'Не удалось сохранить данные')}
+function btn(title,action,cls=''){let b=document.createElement('button');b.textContent=title;b.onclick=action;b.className=cls;return b}
+function screen(id){msg();for(const s of ['catalog','login','editor','watch'])$(s).hidden=s!==id;
+$('admin').hidden=id!=='catalog';$('player').pause();$('preview').pause();window.scrollTo(0,0)}
+function clearFile(){if(preview)URL.revokeObjectURL(preview);preview='';$('preview').removeAttribute('src');$('preview').load();$('preview').style.display='none';$('size').textContent='';$('save').disabled=true}
+function home(){if(busy)return;clearFile();$('editor').reset();$('login').reset();screen('catalog');render()}
+document.querySelectorAll('.back').forEach(b=>b.onclick=home);
+function admin(){screen(cloud&&!token?'login':'editor');$('logout').hidden=!cloud}
+$('admin').onclick=admin;$('logout').onclick=()=>{if(!busy){token='';home()}};
+function local(method,arg){return new Promise((ok,no)=>{let tx=db.transaction('videos',method==='getAll'?'readonly':'readwrite'),s=tx.objectStore('videos'),r=method==='getAll'?s.getAll():s[method](arg);tx.oncomplete=()=>ok(r.result);tx.onabort=()=>no(tx.error)})}
+async function api(path,method='GET',data){
+let headers={apikey:PUBLIC_KEY};if(token)headers.Authorization='Bearer '+token;
+if(data)headers['Content-Type']=data instanceof Blob?'video/mp4':'application/json';
+const r=await fetch(base+path,{method,headers,body:data instanceof Blob?data:JSON.stringify(data)});
+if(!r.ok)throw Error('Ошибка '+r.status+'. Проверь вход, права владельца и настройки Supabase.');
+const t=await r.text();return t?JSON.parse(t):null}
+$('login').onsubmit=async e=>{e.preventDefault();try{let u=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value,password:$('pass').value});$('pass').value='';token=u.access_token;if(!await api('/rest/v1/rpc/am_owner','POST',{}))throw Error('Нет прав администратора');admin()}catch(e){token='';error(e)}};
+const storage='/storage/v1/object/am-demo/',table='/rest/v1/am_videos';
+async function load(){
+const rows=cloud?await api(table+'?select=*&order=created_at.desc&limit=100'):(await local('getAll')).sort((a,b)=>b.created_at-a.created_at);
+urls.forEach(u=>URL.revokeObjectURL(u));urls=[];items=rows.map(r=>{let src=cloud?base+'/storage/v1/object/public/am-demo/'+r.id+'.mp4':URL.createObjectURL(r.blob);if(!cloud)urls.push(src);return {...r,src}});render()}
+function render(){let q=$('search').value.toLowerCase().trim(),cat=$('filter').value,g=$('grid');g.replaceChildren();
+let rows=items.filter(v=>(!onlyFav||prefs[v.id]?.fav)&&(!cat||v.category===cat)&&[v.title,v.author,v.tags].join(' ').toLowerCase().includes(q));
+$('count').textContent='Найдено видео · '+rows.length;
+if(!rows.length){let d=document.createElement('div');d.className='empty';d.textContent=items.length?'Ничего не найдено. Попробуй изменить фильтры.':'В каталоге пока нет видео. ';if(!items.length)d.append(btn('＋ Добавить первое видео',admin,'primary'));g.append(d)}
+for(let v of rows){let a=document.createElement('article');a.innerHTML='<video muted playsinline preload="metadata"></video><div><h3></h3><p></p></div>';a.querySelector('video').src=v.src+'#t=0.1';a.querySelector('video').onclick=()=>watch(v);a.querySelector('h3').textContent=v.title;a.querySelector('p').textContent=v.author+' · '+v.category;a.querySelector('div').append(btn('▶ Смотреть',()=>watch(v)),btn(prefs[v.id]?.fav?'♥':'♡',()=>change(v,'fav',true)));g.append(a)}}
+$('search').oninput=render;$('filter').onchange=render;$('fav').onclick=()=>{onlyFav=!onlyFav;$('fav').classList.toggle('on',onlyFav);render()};
+function change(v,k,x){let p=prefs[v.id]??={};p[k]=p[k]===x?null:x;try{localStorage.setItem(key,JSON.stringify(prefs))}catch{msg('Настройки сохранятся только до закрытия окна')}if($('watch').hidden)render();else actions(v)}
+function actions(v){let box=$('buttons');box.replaceChildren();for(let [t,k,x] of [['Нравится','vote',1],['Не нравится','vote',-1],['♥ Сохранить','fav',true]])box.append(btn(t,()=>change(v,k,x),prefs[v.id]?.[k]===x?'on':''));
+if(!cloud||token)box.append(btn('Удалить',async()=>{if(busy||!confirm('Удалить видео «'+v.title+'»?'))return;busy=true;try{if(cloud){await api('/storage/v1/object/am-demo','DELETE',{prefixes:[v.id+'.mp4']});await api(table+'?id=eq.'+v.id,'DELETE')}else await local('delete',v.id);await load();busy=false;home()}catch(e){error(e)}finally{busy=false}},'danger'))}
+function watch(v){screen('watch');$('heading').textContent=v.title;$('details').textContent=v.author+' · '+v.category;$('keywords').textContent=v.tags;$('player').src=v.src;actions(v)}
+$('file').onchange=()=>{clearFile();msg();let f=$('file').files[0];if(!f)return;
+if(!/\.mp4$/i.test(f.name)||!f.size||f.size>(cloud?6:100)*1000000)return msg('Выбери MP4 подходящего размера');
+$('title').value=f.name.slice(0,-4).slice(0,90);let p=$('preview');preview=URL.createObjectURL(f);p.hidden=false;p.style.display='block';p.onloadedmetadata=()=>{if(!preview||!p.videoWidth)return;$('size').textContent=(f.size/1e6).toFixed(2)+' МБ · '+p.videoWidth+' × '+p.videoHeight;$('save').disabled=false};p.onerror=()=>{if(preview){$('save').disabled=true;msg('Видео не открывается. Попробуй MP4 с H.264.')}};p.src=preview};
+$('editor').onsubmit=async e=>{e.preventDefault();if(busy||$('save').disabled)return;
+let v={id:crypto.randomUUID()};for(let k of ['title','author','category','tags'])v[k]=$(k).value.trim();
+if(!v.title||!v.author)return msg('Заполни название и автора');
+let f=$('file').files[0];busy=true;for(let el of $('editor').elements)el.disabled=true;msg('Сохраняю видео…');
+try{if(cloud){await api(storage+v.id+'.mp4','POST',f);try{await api(table,'POST',v)}catch(err){throw Error(err.message+' Проверь файл в Storage: '+v.id+'.mp4')}}else await local('put',{...v,created_at:Date.now(),blob:f.slice(0,f.size,'video/mp4')});
+$('search').value=$('filter').value='';onlyFav=false;$('fav').classList.remove('on');await load();busy=false;home();msg(cloud?'Видео опубликовано':'Видео сохранено на этом устройстве')}catch(err){error(err)}finally{busy=false;for(let el of $('editor').elements)el.disabled=false;$('save').disabled=!preview}};
+(async()=>{if(!cloud){db=await new Promise((ok,no)=>{let r=indexedDB.open('AnimeMotionStudio2',1);r.onupgradeneeded=()=>r.result.createObjectStore('videos',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+else if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base)||!PUBLIC_KEY.startsWith('sb_publishable_'))throw Error('Проверь Project URL и Publishable key');
+await load()})().catch(error)
+</script></html>
