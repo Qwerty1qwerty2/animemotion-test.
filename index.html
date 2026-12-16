@@ -17,7 +17,7 @@ article,form,.empty{background:#191922;border-radius:20px;border:1px solid #302f
 article{padding:0;overflow:hidden}article div{padding:14px}video{display:block;width:100%;aspect-ratio:16/9;background:black;border-radius:14px}article video{border-radius:0}
 form,#watch{max-width:700px;margin:18px auto}h3{margin:0 0 6px}#search{flex:2 1 200px}#filter{flex:1 1 125px}.empty{grid-column:1/-1;text-align:center;padding:46px 14px;background:radial-gradient(ellipse at top,#32254e,#181720 80%)}#status{color:#ffc58b;overflow-wrap:anywhere}#status:empty{display:none}.danger{color:#ffa8ab}button:focus-visible{outline:3px solid white}
 </style>
-<header><b id="brand" style="user-select:none;-webkit-user-select:none;touch-action:manipulation">▶ Anime<i>Motion</i></b><button class="primary" hidden id="admin">＋ Админка</button></header>
+<header><b id="brand" style="user-select:none;-webkit-user-select:none;touch-action:manipulation">▶ Anime<i>Motion</i></b><button class="primary" hidden id="admin">＋ Админка</button><button id="wide" hidden>На весь экран</button></header>
 <p id="mode"></p><div id="status" role="alert"></div>
 <main id="catalog"><h1>Видеотека</h1><p id="count"></p>
 <div class="row"><input type="search" id="search" placeholder="Название, автор, тег"><select id="filter" aria-label="Категория"><option value="">Все категории</option></select><button id="fav">♡ Избранное</button></div><section id="grid"></section></main>
@@ -27,7 +27,7 @@ const $=id=>document.getElementById(id),cloud=!!(PROJECT_URL||PUBLIC_KEY),base=P
 let owner=false,expiry,db,items=[],urls=[],token='',onlyFav=false,preview='',busy=false;
 const key='am2.'+(base||'local'),categories=['Анимация','Клипы','Подборки','Другое'];
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-$('mode').textContent=cloud?'Общий каталог · v0.5 · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
+$('mode').textContent=cloud?'Общий каталог · v0.5.1 · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
 for(const c of categories)$('filter').add(new Option(c,c));
 function msg(s=''){$('status').textContent=s;if(s)window.scrollTo(0,0)}
 function error(e){msg(e.name==='QuotaExceededError'?'Недостаточно места. Попробуй файл поменьше.':e.message||'Не удалось сохранить данные')}
@@ -66,6 +66,26 @@ await load()})().catch(error)
 async function setupOwner(){
  const tg=window.Telegram?.WebApp;
  tg?.ready();
+ try{
+ if(tg?.initData){
+ tg.expand();
+ const b=$('wide');
+ if(tg.isVersionAtLeast('8.0')&&tg.requestFullscreen){
+ function syncSize(){
+ b.hidden=false;
+ b.textContent=tg.isFullscreen?'Свернуть':'На весь экран';
+ const a=tg.safeAreaInset||{},c=tg.contentSafeAreaInset||{};
+ document.body.style.paddingTop=(22+(a.top||0)+(c.top||0))+'px';
+ for(const side of ['left','right'])document.body.style.setProperty('padding-'+side,(16+(a[side]||0)+(c[side]||0))+'px')
+ }
+ b.onclick=()=>tg.isFullscreen?tg.exitFullscreen():tg.requestFullscreen();
+ for(const ev of ['fullscreenChanged','safeAreaChanged','contentSafeAreaChanged'])tg.onEvent(ev,syncSize);
+ tg.onEvent('fullscreenFailed',()=>{if(!tg.isFullscreen)b.textContent='Полный экран недоступен'});
+ syncSize();if(!tg.isFullscreen)tg.requestFullscreen();
+ }
+ }
+ }catch{}
+
  const uid=tg?.initDataUnsafe?.user?.id;
  if(uid)$('mode').textContent+=' · Мой ID '+uid;
  if(!tg?.initData)return;
