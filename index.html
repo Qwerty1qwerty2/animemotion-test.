@@ -159,27 +159,33 @@ nav button.on{background:linear-gradient(100deg,#7841dc,#6131b6);color:white}
  #buttons{gap:7px}
  #buttons a{padding:9px}
 }
-#authorLine{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}#details{margin:0}.tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-.tools #filter{flex:0 0 auto;width:auto;max-width:42%;margin:0}
-.tools .find{flex:1 1 220px;min-width:0}
-#sort{display:flex;flex-wrap:wrap;gap:6px}
-#sort button{color:#c1bbd3;padding:0 11px;gap:5px;background:#191625;white-space:nowrap;min-height:44px;font-size:13px;font-weight:600;border-radius:12px}
-#sort button:hover{background:#282239}
-#sort button[aria-pressed=true]{color:#f7f0ff;border-color:#9161eb88;background:#392459}
-#sort .direction{font-size:18px;line-height:1;font-weight:500;color:#cbacff}
-#sort .direction:empty{display:none}
-@media(max-width:1210px){
- .tools .find{flex:1 1 0}
- #sort{order:4;flex:1 0 100%}
- #sort button{flex:auto}
-}
-@media(max-width:650px){
- .tools{gap:7px}
- #sort button{padding:0 8px;min-height:40px;gap:3px}
- .tools #filter{padding:5px 3px;font-size:12px}
+#authorLine{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}#details{margin:0}
+.tools{display:flex;gap:9px;align-items:center}
+.tools .find{flex:1 1 0;min-width:0}
+.tools #filter{width:auto;flex:0 0 auto;max-width:47%;margin:0}
+#sortBox{position:relative;flex:none;width:196px;min-width:0}
+#sortTrigger{height:46px;justify-content:flex-start;gap:6px;width:100%;padding:0 12px;white-space:nowrap}
+#sortTrigger svg{width:16px;height:16px;margin-left:auto;transition:transform .16s}
+#sortTrigger[aria-expanded=true] svg{transform:rotate(180deg)}
+#sortTrigger[aria-expanded=true],#sortTrigger.selected{border-color:#946ce5;color:#e0caff;background:#2a203e}
+#sort{position:absolute;top:calc(100% + 7px);right:0;z-index:20;display:grid;gap:3px;width:100%;min-width:190px;padding:6px;border:1px solid #4a3d62;background:#1b1828;border-radius:15px;box-shadow:0 14px 40px #05020b99;animation:dropIn .17s ease-out;max-height:65vh;overflow:auto;overscroll-behavior:contain}
+@keyframes dropIn{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
+#sort button{color:#dad6e7;padding:0 11px;gap:5px;background:transparent;white-space:nowrap;min-height:44px;font-size:14px;font-weight:600;border-radius:10px;border:0;justify-content:space-between}
+#sort button:hover,#sort button:focus-visible{background:#302540}
+#sort button[aria-pressed=true]{color:#f7f0ff;background:#462b70}
+#sortBox .direction{font-size:19px;line-height:1;font-weight:600;color:#d3b4ff}
+#sortBox .direction:empty{display:none}
+@media(max-width:690px){
+ .tools{display:grid;grid-template-columns:minmax(0,1fr) auto 42px;gap:8px}
+ .tools .find{grid-column:1;grid-row:1}
+ .tools #filter{grid-column:2/4;grid-row:1;max-width:none;width:100%;font-size:13px}
+ #sortBox{grid-column:1/3;grid-row:2;width:100%}
+ #sort{width:100%;min-width:0}
+ .tools #reset{grid-column:3;grid-row:2;width:42px}
+ .tools:has(#sortBox[hidden]) #reset{grid-column:3;grid-row:1}
+ .tools:has(#sortBox[hidden]) #filter{grid-column:2}
  #search{padding-left:32px;padding-right:4px}
  .find svg{left:8px;width:17px}
- #reset{width:35px;min-height:42px}
 }
 </style><body><svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h13M3 19h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM10 9l5 3-5 3Z"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><path d="M15 20v-1a6 5 0 0 0-12 0v1M12.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM16 4a3.5 3.5 0 0 1 0 7M17 14q5 1 5 6"/></symbol><symbol id="i-like" viewBox="0 0 24 24"><path d="M7 21H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3ZM7 9l4-5 1-3a3 3 0 0 1 3 3l-1 5h6a2 2 0 0 1 2 2.4l-1.8 8A2 2 0 0 1 18.25 21H7Z"/></symbol>
 <symbol id="i-dislike" viewBox="0 0 24 24"><path transform="translate(0 24) scale(1 -1)" d="M7 21H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3ZM7 9l4-5 1-3a3 3 0 0 1 3 3l-1 5h6a2 2 0 0 1 2 2.4l-1.8 8A2 2 0 0 1 18.25 21H7Z"/></symbol>
@@ -190,7 +196,9 @@ nav button.on{background:linear-gradient(100deg,#7841dc,#6131b6);color:white}
 <div id="status" role="alert"></div>
 <main id="catalog"><div class="titlebar"><div><h1 id="label">Видеотека</h1><p id="count" aria-live="polite">Загрузка…</p></div>
 <div class="deck"><button id="reload" class="icon" title="Обновить" aria-label="Обновить" ><svg aria-hidden="true"><use href="#i-reload"/></svg></button><div id="columns" role="group" aria-label="Колонок в сетке"></div></div></div>
-<div class="tools"><select id="filter" aria-label="Категория"><option value="">Все категории</option></select><label class="find"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" aria-label="Поиск" placeholder="Название, автор, тег"></label><div id="sort" role="group" aria-label="Сортировка"></div><button id="reset" class="icon" title="Сбросить фильтры" aria-label="Сбросить фильтры" ><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><p hidden id="statsWarn"></p><section id="grid"></section><button hidden id="next">Показать ещё</button></main>
+<div class="tools"><label class="find"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" aria-label="Поиск" placeholder="Название, автор, тег"></label><select id="filter" aria-label="Категория"><option value="">Все категории</option></select><div id="sortBox">
+<button type="button" id="sortTrigger" aria-expanded="false" aria-controls="sort"><span id="sortTitle">Сортировка</span><span class="direction" id="sortArrow" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div hidden id="sort" role="group" aria-label="Сортировка"></div></div><button id="reset" class="icon" title="Сбросить фильтры" aria-label="Сбросить фильтры" ><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><p hidden id="statsWarn"></p><section id="grid"></section><button hidden id="next">Показать ещё</button></main>
 <div id="studio"></div><section id="watch" hidden><button class="back">← Каталог</button><h1 id="heading"></h1><video id="player" controls playsinline></video>
 <div id="authorLine"><div id="details"></div><span id="plays"></span></div>
 <div class="row" id="buttons"></div>
@@ -205,12 +213,12 @@ const $=id=>document.getElementById(id),cloud=!!(PROJECT_URL||PUBLIC_KEY),base=P
 let owner=false,expiry,db,items=[],urls=[],token='',preview='',busy=false;
 const key='am2.'+(base||'local'),categories=['Анимации','Арты'];
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-$('mode').textContent=cloud?'Общий каталог · v0.7.4 · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
+$('mode').textContent=cloud?'Общий каталог · v0.7.5 · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
 for(const c of categories)$('filter').add(new Option(c,c));
 function msg(s=''){$('status').textContent=s;if(s)window.scrollTo(0,0)}
 function error(e){msg(e.name==='QuotaExceededError'?'Недостаточно места. Попробуй файл поменьше.':e.message||'Не удалось сохранить данные')}
 function btn(title,action,cls=''){let b=document.createElement('button');b.textContent=title;b.onclick=action;b.className=cls;return b}
-function screen(id){closeDrawer();msg();for(const s of ['catalog','login','editor','watch'])if($(s))$(s).hidden=s!==id;
+function screen(id){showSort(false);closeDrawer();msg();for(const s of ['catalog','login','editor','watch'])if($(s))$(s).hidden=s!==id;
 $('admin').hidden=!owner||id!=='catalog';$('player').pause();$('preview')?.pause();window.scrollTo(0,0)}
 function clearFile(){if(preview)URL.revokeObjectURL(preview);preview='';$('preview').removeAttribute('src');$('preview').load();$('preview').style.display='none';$('size').textContent='';$('save').disabled=true}
 function home(){if(busy)return;if(owner){clearFile();$('editor').reset();$('login').reset();}screen('catalog');render()}
@@ -239,7 +247,30 @@ function categoryName(raw){
 const fields={date:'По дате',views:'По просмотрам',likes:'По лайкам',rating:'По рейтингу',name:'По названию'};
 let sortField=null, reverseSort=false;
 const sortButtons=[];
+const sortBox=$('sortBox'), sortMenu=$('sort'), sortTrigger=$('sortTrigger');
+function showSort(open,restore=false){
+ sortMenu.hidden=!open;
+ sortTrigger.setAttribute('aria-expanded',String(open));
+ if(restore)sortTrigger.focus({preventScroll:true})
+}
+sortTrigger.onclick=()=>showSort(sortMenu.hidden);
+document.addEventListener('pointerdown',e=>{if(!sortMenu.hidden&&!sortBox.contains(e.target))showSort(false)});
+document.addEventListener('focusin',e=>{if(!sortMenu.hidden&&!sortBox.contains(e.target))showSort(false)});
+sortBox.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!sortMenu.hidden){e.preventDefault();showSort(false,true);return}
+ if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+ e.preventDefault();
+ const i=sortButtons.findIndex(x=>x.control===e.target),n=sortButtons.length;
+ showSort(true);
+ const next=e.key==='Home'?0:e.key==='End'?n-1:e.key==='ArrowDown'?(i+1)%n:i<0?n-1:(i+n-1)%n;
+ sortButtons[next].control.focus()
+});
 function updateSort(){
+ $('sortTitle').textContent=fields[sortField]||'Сортировка';
+ $('sortArrow').textContent='';
+ sortTrigger.classList.toggle('selected',!!sortField);
+ sortTrigger.title='Сортировка';
+
  for(const {field,control,arrow} of sortButtons){
   const chosen=field===sortField;
   const dir=directions[field][chosen&&reverseSort?1:0];
@@ -248,19 +279,22 @@ function updateSort(){
   control.setAttribute('aria-pressed',String(chosen));
   control.title=fields[field]+' — '+dir;
   control.setAttribute('aria-label',control.title);
+  if(chosen){$('sortArrow').textContent=arrow.textContent;sortTrigger.title=control.title}
+  sortTrigger.setAttribute('aria-label',sortTrigger.title);
+
  }
 }
 for(const [field,title] of Object.entries(fields)){
  const control=btn(title,()=>{
   reverseSort=field===sortField?!reverseSort:false;
-  sortField=field;limit=12;updateSort();render();
+  sortField=field;limit=12;updateSort();showSort(false,true);render();
  });
  const arrow=document.createElement('span');arrow.className='direction';
  arrow.setAttribute('aria-hidden','true');
  control.append(arrow);$('sort').append(control);
  sortButtons.push({field,control,arrow});
 }
-updateSort();
+showSort(false);updateSort();
 function sorted(rows,field,last){
  const sign=last?-1:1;
  return rows.sort((a,b)=>{
@@ -360,7 +394,7 @@ function setIcon(el,name,label){
 let page='all',who='',limit=12;
 const titles={all:'Видеотека',authors:'Авторы',fav:'Избранное',recent:'История'};
 function persist(){try{localStorage.setItem(key,JSON.stringify(prefs))}catch{msg('Не удалось сохранить историю')}}
-function go(id,name=''){page=id;who=name;limit=12;$('search').value=$('filter').value='';sortField=null;reverseSort=false;updateSort();render()}
+function go(id,name=''){showSort(false);page=id;who=name;limit=12;$('search').value=$('filter').value='';sortField=null;reverseSort=false;updateSort();render()}
 for(let id of Object.keys(titles))$(id).onclick=()=>navigate(id);
 $('reload').onclick=async()=>{msg();$('reload').disabled=true;try{await load()}catch(e){error(e)}finally{$('reload').disabled=false}};
 $('reset').onclick=()=>go(page,who);
@@ -369,7 +403,7 @@ $('search').oninput=$('filter').onchange=()=>{limit=12;render()};
 function render(){
 let g=$('grid'),q=$('search').value.toLowerCase().trim(),cat=$('filter').value,sort=sortField||'date',people=page==='authors'&&!who;
 for(let id of Object.keys(titles))$(id).classList.toggle('on',id===page);
-$('label').textContent=who||titles[page];$('sort').hidden=people||page==='recent';$('search').placeholder=people?'Поиск автора':'Название, автор, тег';
+$('label').textContent=who||titles[page];sortBox.hidden=people||page==='recent';$('search').placeholder=people?'Поиск автора':'Название, автор, тег';
 let rows=items.filter(v=>(!who||v.author===who)&&(page!=='fav'||prefs[v.id]?.fav)&&(page!=='recent'||prefs[v.id]?.time)&&(!cat||v.category===cat)&&(people?v.author:[v.title,v.author,v.tags].join(' ')).toLowerCase().includes(q));
 if(page==='recent')rows.sort((a,b)=>prefs[b.id].time-prefs[a.id].time);
 else if(!people)sorted(rows,sort,reverseSort);
