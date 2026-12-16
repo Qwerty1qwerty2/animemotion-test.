@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnimeMotion</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101019;color:#f5f3ff;
+font-family:Arial,sans-serif;padding-bottom:75px}
+header{padding:20px 16px;background:#171522;
+display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800;color:#bd8aff}
+.user{font-size:13px;color:#b9b4c9}
+.search{padding:15px 16px}
+input{width:100%;padding:14px;border-radius:12px;
+border:1px solid #353047;background:#211e2d;color:white;
+font-size:15px}
+h2{font-size:19px;margin:10px 16px}
+.categories{display:flex;gap:8px;overflow:auto;padding:8px 16px}
+.cat{border:0;border-radius:20px;padding:9px 15px;
+background:#292537;color:#ddd;white-space:nowrap}
+.cat.active{background:#9b59e8;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#1c1928;border-radius:13px;overflow:hidden}
+.poster{height:125px;display:flex;align-items:center;
+justify-content:center;font-size:36px;
+background:linear-gradient(135deg,#43245f,#171c39)}
+.info{padding:10px}
+.name{font-size:14px;font-weight:bold;margin-bottom:6px}
+.meta{font-size:11px;color:#aaa}
+.actions{display:flex;justify-content:space-between;
+padding-top:10px;font-size:12px}
+button{cursor:pointer}
+.actions button{background:none;border:0;color:#cbb7e8}
+nav{position:fixed;bottom:0;left:0;right:0;
+background:#191624;border-top:1px solid #332d42;
+display:flex;justify-content:space-around;padding:13px 4px}
+nav button{background:none;border:0;color:#bcb3cd;font-size:12px}
+nav button.active{color:#c18aff}
+#viewer{display:none;padding:16px}
+video{width:100%;border-radius:12px;background:black}
+.back{background:#30283f;color:white;border:0;
+padding:10px 14px;border-radius:9px;margin-bottom:15px}
+.description{color:#bcb4ca;font-size:13px;line-height:1.5}
+.empty{padding:35px;text-align:center;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦ AnimeMotion</div>
+ <div class="user" id="user">Гость</div>
+</header>
+
+<main id="home">
+ <div class="search">
+  <input id="search" placeholder="Поиск видео, авторов, тегов...">
+ </div>
+ <h2>Категории</h2>
+ <div class="categories" id="categories">
+  <button class="cat active" data-cat="Все">Все</button>
+  <button class="cat" data-cat="Анимация">Анимация</button>
+  <button class="cat" data-cat="Клипы">Клипы</button>
+  <button class="cat" data-cat="Подборки">Подборки</button>
+ </div>
+ <h2 id="sectionTitle">Популярное</h2>
+ <div class="grid" id="grid"></div>
+</main>
+
+<section id="viewer">
+ <button class="back" onclick="closeVideo()">← Назад</button>
+ <video id="player" controls playsinline></video>
+ <h2 id="videoTitle"></h2>
+ <p class="description" id="videoDescription"></p>
+ <p class="meta" id="videoAuthor"></p>
+ <div class="actions">
+  <button onclick="vote('like')">♡ Нравится <span id="likes">0</span></button>
+  <button onclick="vote('dislike')">Не нравится</button>
+  <button onclick="saveVideo()">☆ Сохранить</button>
+ </div>
+</section>
+
+<nav>
+ <button class="active" onclick="showHome()">⌂<br>Главная</button>
+ <button onclick="showFavorites()">☆<br>Избранное</button>
+ <button onclick="showHome()">⌕<br>Поиск</button>
+ <button onclick="showProfile()">☻<br>Профиль</button>
+</nav>
+
+<script>
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+if(tg?.initDataUnsafe?.user){
+ const u=tg.initDataUnsafe.user;
+ document.getElementById('user').textContent =
+ u.first_name || 'Пользователь';
+}
+
+const videos=[
+ {id:1,title:'Демонстрационная анимация 01',
+ author:'Demo Studio',category:'Анимация',
+ tags:'anime animation demo',duration:'00:30',
+ poster:'🌌'},
+ {id:2,title:'Демонстрационная анимация 02',
+ author:'Anime Creator',category:'Клипы',
+ tags:'anime clip demo',duration:'00:30',
+ poster:'🌙'},
+ {id:3,title:'Демонстрационная подборка',
+ author:'Motion Lab',category:'Подборки',
+ tags:'anime collection',duration:'00:30',
+ poster:'✨'},
+ {id:4,title:'Тестовый видеоролик',
+ author:'Demo Studio',category:'Анимация',
+ tags:'animation test',duration:'00:30',
+ poster:'🎬'}
+];
+
+let currentCategory='Все';
+let currentVideo=null;
+let favorites=JSON.parse(localStorage.getItem('favorites')||'[]');
+let likes={};
+
+function render(list=videos){
+ const grid=document.getElementById('grid');
+ grid.innerHTML='';
+ if(!list.length){
+  grid.innerHTML='<div class="empty">Видео не найдены</div>';
+  return;
+ }
+ list.forEach(v=>{
+  const card=document.createElement('div');
+  card.className='card';
+  card.innerHTML=`
+   <div class="poster">${v.poster}</div>
+   <div class="info">
+    <div class="name"></div>
+    <div class="meta"></div>
+    <div class="actions">
+     <button>▶ Смотреть</button>
+     <button>☆ ${favorites.includes(v.id)?'Сохранено':'В избранное'}</button>
+    </div>
+   </div>`;
+  card.querySelector('.name').textContent=v.title;
+  card.querySelector('.meta').textContent=v.author+' · '+v.duration;
+  card.querySelector('.actions button:first-child').onclick=()=>openVideo(v.id);
+  card.querySelector('.actions button:last-child').onclick=()=>toggleFavorite(v.id);
+  grid.appendChild(card);
+ });
+}
+
+function openVideo(id){
+ currentVideo=videos.find(v=>v.id===id);
+ document.getElementById('home').style.display='none';
+ document.getElementById('viewer').style.display='block';
+ document.getElementById('videoTitle').textContent=currentVideo.title;
+ document.getElementById('videoAuthor').textContent='Автор: '+currentVideo.author;
+ document.getElementById('videoDescription').textContent=
+ 'Демонстрационная страница видео AnimeMotion.';
+ document.getElementById('likes').textContent=likes[id]||0;
+ const player=document.getElementById('player');
+ player.src='https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+ player.load();
+ window.scrollTo(0,0);
+}
+function closeVideo(){
+ document.getElementById('player').pause();
+ document.getElementById('viewer').style.display='none';
+ document.getElementById('home').style.display='block';
+}
+function vote(type){
+ if(!currentVideo)return;
+ if(type==='like'){
+  likes[currentVideo.id]=(likes[currentVideo.id]||0)+1;
+  document.getElementById('likes').textContent=likes[currentVideo.id];
+ }
+}
+function toggleFavorite(id){
+ favorites=favorites.includes(id)?
+ favorites.filter(x=>x!==id):[...favorites,id];
+ localStorage.setItem('favorites',JSON.stringify(favorites));
+ render();
+}
+function saveVideo(){
+ if(currentVideo)toggleFavorite(currentVideo.id);
+}
+function showHome(){
+ closeVideo();
+ document.getElementById('sectionTitle').textContent='Популярное';
+ render();
+}
+function showFavorites(){
+ closeVideo();
+ document.getElementById('sectionTitle').textContent='Избранное';
+ render(videos.filter(v=>favorites.includes(v.id)));
+}
+function showProfile(){
+ alert('Тестовый профиль. Авторизация будет добавлена позже.');
+}
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase();
+ render(videos.filter(v=>
+ (currentCategory==='Все'||v.category===currentCategory)&&
+ (v.title+' '+v.author+' '+v.tags).toLowerCase().includes(q)
+ ));
+});
+document.getElementById('categories').addEventListener('click',e=>{
+ if(!e.target.matches('.cat'))return;
+ document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
+ e.target.classList.add('active');
+ currentCategory=e.target.dataset.cat;
+ const q=document.getElementById('search').value.toLowerCase();
+ render(videos.filter(v=>
+ (currentCategory==='Все'||v.category===currentCategory)&&
+ (v.title+' '+v.author+' '+v.tags).toLowerCase().includes(q)
+ ));
+});
+render();
+</script>
+</body>
+</html>
