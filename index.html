@@ -319,6 +319,9 @@ nav button.on{background:linear-gradient(100deg,#7841dc,#6131b6);color:white}
 #editThisAuthor svg,#buttons .edit svg{width:18px;height:18px}
 #profileEditor textarea{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);font:inherit;font-size:16px;resize:vertical}
 #profileEditor p{margin-bottom:20px}
+#patreonHint{display:block;margin:6px 0 12px;overflow-wrap:anywhere;color:#ceb6ff}
+#patreonHint.invalid{color:#ffb9cb}
+#profilePatreon[aria-invalid="true"]{border-color:#ee91ad}
 #keyHint{display:block;margin-top:8px}
 #profileInfo{max-width:780px;margin:0 0 20px;display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px}
 #profileText{width:100%;white-space:pre-wrap;color:#cfc9dc;font-size:15px}
@@ -384,8 +387,9 @@ nav button.on{background:linear-gradient(100deg,#7841dc,#6131b6);color:white}
  </div>
  <label>Отображаемое имя<input id="profileName" required maxlength="70"></label>
  <label>Об авторе<textarea id="profileBio" rows="4" maxlength="1000" placeholder="Короткое описание"></textarea></label>
- <label>Patreon<input id="profilePatreon" maxlength="500" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="https://www.patreon.com/c/username"></label>
- <p>Ссылка появится только на странице автора. Чтобы её убрать, очисти поле и сохрани.</p>
+ <label>Patreon<input id="profilePatreon" aria-describedby="patreonHint" maxlength="4096" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="https://www.patreon.com/c/username"></label>
+ <small id="patreonHint" aria-live="polite"></small>
+ <p>Кнопка Patreon появится только в профиле автора. Чтобы убрать её, очисти поле и сохрани.</p>
  <button class="primary" id="saveProfile">Сохранить изменения</button>
 </form>
 <datalist id="authorNames"></datalist><div id="studio"></div><section id="watch" hidden><h1 id="heading"></h1><div class="viewLine"><svg aria-hidden="true"><use href="#i-eye"/></svg><span id="plays" aria-live="polite"></span></div><video id="player" controls playsinline></video>
@@ -404,7 +408,7 @@ const $=id=>document.getElementById(id),cloud=!!(PROJECT_URL||PUBLIC_KEY),base=P
 let owner=false,expiry,db,items=[],urls=[],token='',preview='',busy=false;
 const key='am2.'+(base||'local'),categories=['Анимации','Арты'];
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-$('mode').textContent=cloud?'Общий каталог · v0.8.0 · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
+$('mode').textContent=cloud?'Общий каталог · v0.8.1 · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
 
 function msg(s=''){$('status').textContent=s;if(s)window.scrollTo(0,0)}
 function error(e){msg(e.name==='QuotaExceededError'?'Недостаточно места. Попробуй файл поменьше.':e.message||'Не удалось сохранить данные')}
@@ -418,7 +422,16 @@ let headers={apikey:PUBLIC_KEY};if(token)headers.Authorization='Bearer '+token;
 if(prefer)headers.Prefer=prefer;
 if(data)headers['Content-Type']=data instanceof Blob?'video/mp4':'application/json';
 const r=await fetch(base+path,{method,headers,body:data instanceof Blob?data:JSON.stringify(data)});
-if(!r.ok)throw Error('Ошибка '+r.status+'. Проверь вход, права владельца и настройки Supabase.');
+if(!r.ok){
+ if(path.startsWith('/rest/v1/am_author_profiles?')&&method==='POST'){
+  const problem=await r.json().catch(()=>({}));
+  if(problem?.code==='23514'&&String(problem.message).includes('am_author_profiles_patreon_check')){
+   throw Error('Supabase отклонил ссылку Patreon. Выполни 1-supabase.txt из версии 0.8.1 в SQL Editor и повтори сохранение.')
+  }
+  if(r.status===401||r.status===403)throw Error('Нет доступа к сохранению. Повторно войди в режиме администратора.')
+ }
+ throw Error('Ошибка '+r.status+'. Проверь вход, права владельца и настройки Supabase.')
+}
 const t=await r.text();return t?JSON.parse(t):null}
 const storage='/storage/v1/object/am-demo/',table='/rest/v1/am_videos';
 const directions={
@@ -845,13 +858,18 @@ function patreonURL(text){
  try{
   const url=new URL(/^https:\/\//i.test(raw)?raw:'https://'+raw);
   if(url.protocol!=='https:'||!['patreon.com','www.patreon.com'].includes(url.hostname)||url.username||url.password||url.port)return '';
-  const path=url.pathname.replace(/\/+$/,'').replace(/^(\/c\/[^/]+)\/(posts|about|membership)$/i,'$1');
-  if(path==='/user'){
+  const path=url.pathname.replace(/\/+$/,'');
+  const root='https://www.patreon.com/';
+  if(/^\/user(?:\/posts)?$/i.test(path)){
    const id=url.searchParams.get('u');
-   return /^\d+$/.test(id||'')?'https://www.patreon.com/user?u='+id:''
+   return /^\d+$/.test(id||'')&&(root+'user?u='+id).length<=500?root+'user?u='+id:''
   }
-  if(!/^\/(?:c\/)?[a-z0-9_.-]+$/i.test(path)||/^\/(login|join|posts|checkout|c|redirect|oauth|logout|settings)$/i.test(path))return '';
-  return 'https://www.patreon.com'+path
+  const match=path.match(/^\/(?:(cw|c)\/)?([a-z0-9_.-]+)(?:\/(?:home|posts|about|membership|shop|collections))?$/i);
+  if(!match)return '';
+  const [,prefix,slug]=match;
+  if(!prefix&&/^(login|join|posts|checkout|c|cw|user|redirect|oauth|logout|settings)$/i.test(slug))return '';
+  const link=root+(prefix?prefix.toLowerCase()+'/':'')+slug;
+  return link.length<=500?link:''
  }catch{return ''}
 }
 let avatarsReady=false,avatarDraft;
@@ -1000,6 +1018,16 @@ function endSession(){
  else if(current==='catalog')render();
  else previous()
 }
+function previewPatreon(){
+ const field=$('profilePatreon'),hint=$('patreonHint'),raw=field.value.trim();
+ const url=patreonURL(raw),invalid=!!raw&&!url;
+ field.setAttribute('aria-invalid',String(invalid));
+ hint.classList.toggle('invalid',invalid);
+ hint.textContent=invalid?'Проверь адрес профиля, например https://www.patreon.com/cw/username':
+   url?'Ссылка для сохранения — '+url:'Подойдут ссылки на профиль Patreon с /cw/, /c/ или именем автора.';
+ return url
+}
+$('profilePatreon').oninput=previewPatreon;
 function profileDraft(){
  return {display_name:$('profileName').value.trim(),bio:$('profileBio').value.trim(),patreon:$('profilePatreon').value.trim()}
 }
@@ -1013,7 +1041,7 @@ function editProfile(key,from){
  $('keyHint').textContent='Исходный ник · '+key;
  $('profileName').value=p?.display_name??key;
  $('profileBio').value=p?.bio||'';
- $('profilePatreon').value=p?.patreon||''
+ $('profilePatreon').value=p?.patreon||'';previewPatreon()
 }
 function lockForm(id,lock){
  busy=lock;for(const field of $(id).elements)field.disabled=lock;
@@ -1024,9 +1052,10 @@ async function saveAuthor(e){
  if(!owner||!token||busy||current!=='profileEditor'||!editingAuthor)return;
  const p={author_key:editingAuthor,...profileDraft()};
  if(!p.display_name)return msg('Введи имя автора.');
- if(authorKeys().some(k=>k!==editingAuthor&&[k,displayName(k)].some(n=>n.toLowerCase()===p.display_name.toLowerCase())))return msg('Это имя уже есть у другого автора.');
- if(p.patreon&&!patreonURL(p.patreon))return msg('Вставь ссылку на профиль Patreon, например https://www.patreon.com/c/username');
- p.patreon=patreonURL(p.patreon);
+ if(p.display_name!==displayName(editingAuthor)&&authorKeys().some(k=>k!==editingAuthor&&[k,displayName(k)].some(n=>n.toLowerCase()===p.display_name.toLowerCase())))return msg('Это имя уже есть у другого автора.');
+ const link=previewPatreon();
+ if(p.patreon&&!link){$('profilePatreon').focus();return}
+ p.patreon=link;
  if(avatarDraft!==undefined){
   if(!avatarsReady)return msg('Сначала обнови каталог после выполнения SQL.');
   p.avatar_jpeg=avatarDraft;p.avatar_id=avatarDraft?crypto.randomUUID():null
@@ -1034,7 +1063,7 @@ async function saveAuthor(e){
  lockForm('profileEditor',true);
  try{
   const saved=await api(profileTable+'?on_conflict=author_key','POST',p,'resolution=merge-duplicates,return=representation');
-  if(saved?.[0]?.author_key!==p.author_key)throw Error('Не удалось подтвердить сохранение страницы.');
+  if(saved?.[0]?.author_key!==p.author_key||saved[0].patreon!==p.patreon)throw Error('Не удалось подтвердить сохранение страницы.');
   const {avatar_jpeg,...updated}=saved[0];
   cacheAvatar(updated.avatar_id,avatar_jpeg);
   profiles.set(p.author_key,updated);avatarDraft=undefined;
