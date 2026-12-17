@@ -288,22 +288,65 @@ nav button.on{background:linear-gradient(100deg,#7841dc,#6131b6);color:white}
  header #brand{font-size:17px;gap:4px}
  header .icon,header #admin{width:35px}
 }
+#backPage{margin-top:16px;min-width:44px;padding:0 11px;color:#ddc9ff}
+#backPage:not([hidden])~#catalog .titlebar{margin-top:16px}
+#sectionsButton{width:100%;justify-content:flex-start;gap:14px;border-color:#a385dd40;background:#251c39;color:#e6d9ff;min-height:52px;font-size:16px}
+#sectionsButton svg:last-child{margin-left:auto;transition:transform .17s}
+#sectionsButton[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#sections{margin-top:8px;animation:dropIn .17s ease-out}
+#sections button{height:48px;font-size:15px}
+#mode{padding-top:24px}
+.desk{max-width:740px;margin:24px auto 0}
+.account{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.account h1,#picker h1,#profileEditor h1{font-size:clamp(23px,4vw,30px);margin:0}
+.account>div{flex:1 1 175px}
+.account small{color:#bc98ff;font-weight:650}
+#totalsAdmin{margin:19px 0 8px;font-size:14px;color:#bbb3ce}
+#upgradeNotice{padding:12px;background:#3c2335;color:#ffd0cd;border-radius:12px}
+.tasks{display:grid;gap:10px;margin:16px 0}
+.tasks button{text-align:left;justify-content:flex-start;padding:16px;gap:14px;min-height:66px}
+.tasks button:after{content:'›';margin-left:auto;color:var(--purple);font-size:23px}
+.tasks button:hover{border-color:#9368da;background:#281d3d}
+.tasks button>span{min-width:0;overflow-wrap:anywhere;font-size:16px}
+.tasks svg{color:#cfacff;background:#372356;width:42px;height:42px;border-radius:12px;padding:10px}
+.tasks small{display:block;margin-top:3px;font-size:13px;color:#bcb5cd;font-weight:450}
+#pickSearch{margin-top:20px}
+#picker .tasks button{padding:10px 16px}
+#profileEditor textarea{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);font:inherit;font-size:16px;resize:vertical}
+#profileEditor p{margin-bottom:20px}
+#keyHint{display:block;margin-top:8px}
+#profileInfo{max-width:780px;margin:0 0 20px;display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px}
+#profileText{width:100%;white-space:pre-wrap;color:#cfc9dc;font-size:15px}
+#profileText:empty{display:none}
+#patreonLink{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:10px 15px;min-height:44px;background:#f7f3ff;color:#171122;font-size:14px;font-weight:700;text-decoration:none}
+#patreonLink:hover{background:#e0ceff}
+#patreonLink svg{width:17px;height:17px}
+#studio .back,#studio #logout{display:none}
+#studio form>.row:first-child{display:none}
+#editor h1,#login h1{margin-top:0}
+#editor #file{max-width:100%}
+@media(max-width:475px){.account{gap:9px}.account .avatar{display:none}.tasks button{padding:13px 11px;gap:10px}.tasks svg{width:36px;height:36px;padding:8px}}
 </style><body><svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M9.8 5.3a11 11 0 0 1 2.2-.2c5.3 0 8.8 4.6 10 6.9a17 17 0 0 1-3 4M6.4 6.5A16 16 0 0 0 2 12c1.2 2.3 4.7 6.9 10 6.9a10 10 0 0 0 5.6-1.4M10 10a3 3 0 0 0 4 4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h13M3 19h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM10 9l5 3-5 3Z"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><path d="M15 20v-1a6 5 0 0 0-12 0v1M12.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM16 4a3.5 3.5 0 0 1 0 7M17 14q5 1 5 6"/></symbol><symbol id="i-like" viewBox="0 0 24 24"><path d="M7 21H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3ZM7 9l4-5 1-3a3 3 0 0 1 3 3l-1 5h6a2 2 0 0 1 2 2.4l-1.8 8A2 2 0 0 1 18.25 21H7Z"/></symbol>
 <symbol id="i-dislike" viewBox="0 0 24 24"><path transform="translate(0 24) scale(1 -1)" d="M7 21H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3ZM7 9l4-5 1-3a3 3 0 0 1 3 3l-1 5h6a2 2 0 0 1 2 2.4l-1.8 8A2 2 0 0 1 18.25 21H7Z"/></symbol>
 <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5Z"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 4v5h5M3.5 9A9 9 0 1 1 4 16M12 7v5l3 2"/></symbol><symbol id="i-reload" viewBox="0 0 24 24"><path d="M21 4v6h-6M20.5 10A9 9 0 1 0 20 16"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M15 20v-5h5M4 15h5v5"/></symbol><symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-clear" viewBox="0 0 24 24"><path d="M5 7h14M5 17h14M9 4v6M15 14v6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v13M6 10l6 6 6-6M4 17v4h16v-4"/></symbol></svg>
-<header><button id="toggle" class="icon" title="Меню" aria-label="Меню" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu"/></svg></button><button id="brand" class="logo" aria-label="AH | Mixed — Видеотека"><svg aria-hidden="true" viewBox="0 0 36 36"><path fill="#8f50ff" d="M3 7Q3 1 9 4L31 15Q36 18 31 21L9 32Q3 35 3 29Z"/><path fill="#d7bbff" d="M11 4 25 11 18 15 11 11ZM11 32 25 25 18 21 11 25Z"/><path fill="white" d="M12 13 22 18 12 23Z"/></svg>AH<i></i><em>Mixed</em></button><button class="primary" hidden id="admin" aria-label="Админка"><svg aria-hidden="true"><use href="#i-add"/></svg>Админка</button><div id="gridBox">
+<header><button id="toggle" class="icon" title="Меню" aria-label="Меню" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu"/></svg></button><button id="brand" class="logo" aria-label="AH | Mixed — Видеотека"><svg aria-hidden="true" viewBox="0 0 36 36"><path fill="#8f50ff" d="M3 7Q3 1 9 4L31 15Q36 18 31 21L9 32Q3 35 3 29Z"/><path fill="#d7bbff" d="M11 4 25 11 18 15 11 11ZM11 32 25 25 18 21 11 25Z"/><path fill="white" d="M12 13 22 18 12 23Z"/></svg>AH<i></i><em>Mixed</em></button><button class="primary" hidden id="admin" aria-label="Админка"><svg aria-hidden="true"><use href="#i-people"/></svg>Админка</button><div id="gridBox">
 <button type="button" id="gridTrigger" aria-label="Сетка" aria-controls="columns" aria-expanded="false">
 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
 <span id="gridTitle">Авто</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 <div hidden id="columns" role="group" aria-label="Колонки в сетке"></div></div><button id="wide" class="icon" title="На весь экран" aria-label="На весь экран" hidden><svg aria-hidden="true"><use href="#i-expand"/></svg></button></header>
 <dialog id="drawer" aria-label="Меню"><aside><div class="menuHead"><div class="logo"><svg aria-hidden="true" viewBox="0 0 36 36"><path fill="#8f50ff" d="M3 7Q3 1 9 4L31 15Q36 18 31 21L9 32Q3 35 3 29Z"/><path fill="#d7bbff" d="M11 4 25 11 18 15 11 11ZM11 32 25 25 18 21 11 25Z"/><path fill="white" d="M12 13 22 18 12 23Z"/></svg>AH<i></i><em>Mixed</em></div><button id="close" class="icon" title="Закрыть меню" aria-label="Закрыть меню" ><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
-<nav><button id="all" class="on"><svg aria-hidden="true"><use href="#i-video"/></svg>Видеотека</button><button id="authors"><svg aria-hidden="true"><use href="#i-people"/></svg>Авторы</button><button id="fav"><svg aria-hidden="true"><use href="#i-bookmark"/></svg>Избранное</button><button id="recent"><svg aria-hidden="true"><use href="#i-history"/></svg>История</button><button id="concealed"><svg aria-hidden="true"><use href="#i-eye-off"/></svg>Скрытые видео</button><button id="muted"><svg aria-hidden="true"><use href="#i-eye-off"/></svg>Скрытые авторы</button></nav><p id="mode"></p></aside></dialog>
+<button id="sectionsButton" aria-controls="sections" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg>Разделы<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<nav id="sections" hidden><button id="all" class="on"><svg aria-hidden="true"><use href="#i-video"/></svg>Видеотека</button><button id="authors"><svg aria-hidden="true"><use href="#i-people"/></svg>Авторы</button><button id="fav"><svg aria-hidden="true"><use href="#i-bookmark"/></svg>Избранное</button><button id="recent"><svg aria-hidden="true"><use href="#i-history"/></svg>История</button><button id="concealed"><svg aria-hidden="true"><use href="#i-eye-off"/></svg>Скрытые видео</button><button id="muted"><svg aria-hidden="true"><use href="#i-eye-off"/></svg>Скрытые авторы</button></nav><p id="mode"></p></aside></dialog>
+<button hidden id="backPage" aria-label="Назад" title="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
 <div id="status" role="alert"></div>
-<main id="catalog"><div class="titlebar"><div><button id="authorBack" hidden class="link">← Все авторы</button><div class="headingRow"><h1 id="label">Видеотека</h1>
+<main id="catalog"><div class="titlebar"><div><div class="headingRow"><h1 id="label">Видеотека</h1>
 <button hidden id="authorFollow" class="follow primary">Подписаться</button>
 <button hidden id="muteAuthor" class="icon muteControl"></button>
 <button hidden id="onlyFollowing" aria-pressed="false">Только мои подписки</button></div><p id="count" aria-live="polite">Загрузка…</p></div>
 <div class="deck"><button id="reload" class="icon" title="Обновить" aria-label="Обновить" ><svg aria-hidden="true"><use href="#i-reload"/></svg></button></div></div>
+<div id="profileInfo" hidden><p id="profileText"></p>
+<a id="patreonLink" target="_blank" rel="noopener noreferrer" hidden>Patreon <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<button id="editThisAuthor" hidden>Изменить страницу</button></div>
 <div class="tools"><div class="find" id="findBox" role="search">
 <svg aria-hidden="true"><use href="#i-search"/></svg>
 <input id="search" type="search" role="combobox" autocomplete="off" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" aria-label="Поиск" placeholder="Название, автор, персонаж, аниме или игра">
@@ -314,7 +357,31 @@ nav button.on{background:linear-gradient(100deg,#7841dc,#6131b6);color:white}
 <div id="sortBox">
 <button type="button" id="sortTrigger" aria-expanded="false" aria-controls="sort"><span id="sortTitle">Сортировка</span><span class="direction" id="sortArrow" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 <div hidden id="sort" role="group" aria-label="Сортировка"></div></div><button id="reset" class="icon" title="Сбросить фильтры" aria-label="Сбросить фильтры" ><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><p hidden id="statsWarn"></p><section id="grid"></section><button hidden id="next">Показать ещё</button></main>
-<div id="studio"></div><section id="watch" hidden><button class="back">← Каталог</button><h1 id="heading"></h1><div class="viewLine"><svg aria-hidden="true"><use href="#i-eye"/></svg><span id="plays" aria-live="polite"></span></div><video id="player" controls playsinline></video>
+<section id="hub" class="desk" hidden>
+ <div class="account"><span class="avatar"><svg aria-hidden="true"><use href="#i-people"/></svg></span><div><small>AH | Mixed</small><h1>Кабинет администратора</h1></div><button id="signOut">Выйти</button></div>
+ <div id="totalsAdmin"></div>
+ <p id="upgradeNotice" hidden>Для редактирования выполни 1-supabase.sql в SQL Editor, затем обнови приложение.</p>
+ <div class="tasks">
+ <button id="addMedia"><svg aria-hidden="true"><use href="#i-add"/></svg><span>Загрузить видео<small>MP4, персонажи и источники</small></span></button>
+ <button id="manageMedia"><svg aria-hidden="true"><use href="#i-video"/></svg><span>Изменить видео<small>Название, автор, категория, теги и файл</small></span></button>
+ <button id="manageAuthors"><svg aria-hidden="true"><use href="#i-people"/></svg><span>Страницы авторов<small>Имя, описание и ссылка на Patreon</small></span></button>
+ </div>
+</section>
+<section id="picker" class="desk" hidden>
+ <h1 id="pickHeading"></h1>
+ <input type="search" autocomplete="off" id="pickSearch" aria-label="Поиск в кабинете">
+ <div id="pickRows" class="tasks"></div><button id="pickMore" hidden>Показать ещё</button>
+</section>
+<form id="profileEditor" hidden>
+ <h1>Страница автора</h1>
+ <small id="keyHint"></small>
+ <label>Отображаемое имя<input id="profileName" required maxlength="70"></label>
+ <label>Об авторе<textarea id="profileBio" rows="4" maxlength="1000" placeholder="Короткое описание"></textarea></label>
+ <label>Patreon<input id="profilePatreon" maxlength="500" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="https://www.patreon.com/c/username"></label>
+ <p>Ссылка появится только на странице автора. Чтобы её убрать, очисти поле и сохрани.</p>
+ <button class="primary" id="saveProfile">Сохранить изменения</button>
+</form>
+<datalist id="authorNames"></datalist><div id="studio"></div><section id="watch" hidden><h1 id="heading"></h1><div class="viewLine"><svg aria-hidden="true"><use href="#i-eye"/></svg><span id="plays" aria-live="polite"></span></div><video id="player" controls playsinline></video>
 <div id="authorLine"><div id="details"></div><button class="follow primary" id="videoFollow">Подписаться</button></div>
 <p id="mutedNotice" role="status" hidden>Автор скрыт. Вернуть его можно в меню «Скрытые авторы».</p>
 <div class="row" id="buttons"></div>
@@ -330,20 +397,18 @@ const $=id=>document.getElementById(id),cloud=!!(PROJECT_URL||PUBLIC_KEY),base=P
 let owner=false,expiry,db,items=[],urls=[],token='',preview='',busy=false;
 const key='am2.'+(base||'local'),categories=['Анимации','Арты'];
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-$('mode').textContent=cloud?'Общий каталог · v0.7.8 · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
+$('mode').textContent=cloud?'Общий каталог · v0.7.9 · Видео доступны всем по ссылке':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
 
 function msg(s=''){$('status').textContent=s;if(s)window.scrollTo(0,0)}
 function error(e){msg(e.name==='QuotaExceededError'?'Недостаточно места. Попробуй файл поменьше.':e.message||'Не удалось сохранить данные')}
 function btn(title,action,cls=''){let b=document.createElement('button');b.textContent=title;b.onclick=action;b.className=cls;return b}
-function screen(id){closeMenus();closeDrawer();msg();for(const s of ['catalog','login','editor','watch'])if($(s))$(s).hidden=s!==id;
+function screen(id){current=id;if(id!=='catalog')showProfile();closeMenus();closeDrawer();msg();for(const s of ['catalog','login','editor','watch','hub','picker','profileEditor'])if($(s))$(s).hidden=s!==id;
 $('gridBox').hidden=id!=='catalog';$('admin').hidden=!owner||id!=='catalog';$('player').pause();$('preview')?.pause();syncBack();window.scrollTo(0,0)}
 function clearFile(){if(preview)URL.revokeObjectURL(preview);preview='';$('preview').removeAttribute('src');$('preview').load();$('preview').style.display='none';$('size').textContent='';$('save').disabled=true}
-function home(){if(busy)return;if(owner){clearFile();$('editor').reset();$('login').reset();}screen('catalog');render()}
-document.querySelectorAll('.back').forEach(b=>b.onclick=home);
-function admin(){if(!owner||busy)return;if(!token)return screen('login');screen('editor');$('logout').hidden=false}
 function local(method,arg){return new Promise((ok,no)=>{let tx=db.transaction('videos',method==='getAll'?'readonly':'readwrite'),s=tx.objectStore('videos'),r=method==='getAll'?s.getAll():s[method](arg);tx.oncomplete=()=>ok(r.result);tx.onabort=()=>no(tx.error)})}
-async function api(path,method='GET',data){
+async function api(path,method='GET',data,prefer=''){
 let headers={apikey:PUBLIC_KEY};if(token)headers.Authorization='Bearer '+token;
+if(prefer)headers.Prefer=prefer;
 if(data)headers['Content-Type']=data instanceof Blob?'video/mp4':'application/json';
 const r=await fetch(base+path,{method,headers,body:data instanceof Blob?data:JSON.stringify(data)});
 if(!r.ok)throw Error('Ошибка '+r.status+'. Проверь вход, права владельца и настройки Supabase.');
@@ -497,19 +562,20 @@ let rows=[];for(let offset=0;;offset+=100){
 const part=await api(table+'?select=*&order=created_at.desc,id.desc&limit=100&offset='+offset);
 rows.push(...part);if(part.length<100)break}
 for(const row of rows)row.category=categoryName(row.category);
+await loadProfiles();
 $('statsWarn').hidden=true;
 try{await totals(rows)}catch{
  $('statsWarn').hidden=false;
  $('statsWarn').textContent='Статистика недоступна. Обнови каталог после подключения счётчиков.';
 }
-urls.forEach(u=>URL.revokeObjectURL(u));urls=[];items=rows.map(r=>{let src=cloud?base+'/storage/v1/object/public/am-demo/'+r.id+'.mp4':URL.createObjectURL(r.blob);if(!cloud)urls.push(src);return {...r,src}});render()}
+urls.forEach(u=>URL.revokeObjectURL(u));urls=[];items=rows.map(r=>{let src=cloud?mediaSrc(r):URL.createObjectURL(r.blob);if(!cloud)urls.push(src);return {...r,src}});render()}
 const drawer=$('drawer'), opener=$('toggle'), cols=$('columns'), layoutKey='ahmixed.columns.v1';
 function openDrawer(){
  if(busy||drawer.open)return;
- closeMenus();drawer.showModal();document.body.classList.add('locked');opener.setAttribute('aria-expanded','true');
+ closeMenus();toggleSections(false);drawer.showModal();syncBack();document.body.classList.add('locked');opener.setAttribute('aria-expanded','true');
  $('close').focus()
 }
-function closeDrawer(){if(drawer.open)drawer.close();document.body.classList.remove('locked');opener.setAttribute('aria-expanded','false')}
+function closeDrawer(){if(drawer.open)drawer.close();document.body.classList.remove('locked');opener.setAttribute('aria-expanded','false');syncBack()}
 opener.onclick=openDrawer;
 $('close').onclick=closeDrawer;
 drawer.onclick=e=>{if(e.target===drawer)closeDrawer()};
@@ -554,8 +620,10 @@ function layout(save=false){
 layout();
 window.addEventListener('resize',()=>layout());
 if(window.ResizeObserver)new ResizeObserver(()=>layout()).observe($('catalog'));
-function navigate(id){
- if(busy)return;closeDrawer();if($('catalog').hidden)home();go(id);window.scrollTo(0,0)
+function navigate(id,name=''){
+ if(busy)return;
+ if(current!=='catalog'||id!==page||name!==who||search.value||filter.value||selectedTag||sortField)remember();
+ screen('catalog');go(id,name)
 }
 $('brand').onclick=()=>navigate('all');
 const lazy=window.IntersectionObserver?new IntersectionObserver(entries=>{
@@ -569,10 +637,10 @@ function setIcon(el,name,label){
 let page='all',who='',limit=12;
 const titles={all:'Видеотека',authors:'Авторы',fav:'Избранное',recent:'История',concealed:'Скрытые видео',muted:'Скрытые авторы'};
 function persist(){try{localStorage.setItem(key,JSON.stringify(prefs))}catch{msg('Не удалось сохранить историю')}}
-function go(id,name='',origin=null){closeMenus();returnPoint=origin;selectedTag=null;page=id;who=name;limit=12;$('search').value=$('filter').value='';sortField=null;reverseSort=false;updateSort();render()}
+function go(id,name=''){closeMenus();selectedTag=null;page=id;who=name;limit=12;$('search').value=$('filter').value='';sortField=null;reverseSort=false;updateSort();render()}
 for(let id of Object.keys(titles))$(id).onclick=()=>navigate(id);
 $('reload').onclick=async()=>{msg();$('reload').disabled=true;try{await load()}catch(e){error(e)}finally{$('reload').disabled=false}};
-$('reset').onclick=()=>{onlyFollowing=false;go(page,who,returnPoint)};
+$('reset').onclick=()=>{onlyFollowing=false;go(page,who)};
 $('next').onclick=()=>{limit+=12;render()};
 // Персональные настройки интерфейса. Права администратора проверяются отдельно.
 const viewerKey=key+'.library.'+(window.Telegram?.WebApp?.initDataUnsafe?.user?.id||'guest');
@@ -612,7 +680,7 @@ function installCharacters(){
  const more=btn('＋ Ещё персонаж',()=>addPair(true),'moreCharacter');
  more.type='button';
  $('tags').closest('label').replaceWith(group,more);
- function addPair(focus=false){
+ function addPair(focus=false,pair=[]){
   const row=document.createElement('div');
   row.className='characterEntry';
   function field(label,hint,limit){
@@ -624,6 +692,7 @@ function installCharacters(){
   }
   const name=field('Имя персонажа','Например, Наоми',90);
   const origin=field('Откуда персонаж','Название аниме, игры или другого произведения',140);
+  name.value=pair[0]||'';origin.value=pair[1]||'';
   if(group.children.length){
    const remove=btn('Удалить пару',()=>row.remove(),'removePair');
    remove.type='button';row.append(remove)
@@ -631,7 +700,8 @@ function installCharacters(){
   group.append(row);
   if(focus)name.focus()
  }
- function resetPairs(){group.replaceChildren();addPair()}
+ fillCharacters=pairs=>{group.replaceChildren();if(!pairs.length)addPair();else pairs.forEach(p=>addPair(false,p))};
+ function resetPairs(){fillCharacters([])}
  $('editor').addEventListener('reset',resetPairs);
  resetPairs()
 }
@@ -660,7 +730,7 @@ function displayTags(v){
   strip.className='tagStrip';strip.setAttribute('role','group');strip.setAttribute('aria-label',label);
   for(const [key,text] of unique){
    strip.append(btn(text,()=>{
-    screen('catalog');go('all');
+    navigate('all');
     selectedTag={kind,label:key};
     search.value=text;render()
    },'tagChip'))
@@ -673,14 +743,14 @@ function displayTags(v){
 }
 function matchesQuery(v,people,q){
  if(!q)return true;
- if(people)return v.author.toLowerCase().includes(q);
+ if(people)return displayName(v.author).toLowerCase().includes(q);
  const info=videoTags(v);
  if(selectedTag&&selectedTag.label===q){
   const {kind}=selectedTag;
   const values=kind===2?info.legacy:info.pairs.map(pair=>pair[kind]);
   return values.some(x=>x.toLowerCase()===q)
  }
- return [v.title,v.author,...info.values].some(s=>s.toLowerCase().includes(q))
+ return [v.title,displayName(v.author),...info.values].some(s=>s.toLowerCase().includes(q))
 }
 function authorList(){return (page==='authors'&&!who)||page==='muted'}
 function updateAuthorVisibility(){
@@ -699,48 +769,319 @@ $('muteAuthor').onclick=()=>{
 function restoreAuthor(name){
  const button=btn('',()=>{togglePreference(hiddenAuthors,name);render()},'person mutedAuthor');
  const caption=document.createElement('span'),restore=document.createElement('small');
- caption.textContent=name;restore.textContent='Вернуть автора';
+ caption.textContent=displayName(name);restore.textContent='Вернуть автора';
  caption.append(restore);
- setIcon(button,'eye','Вернуть автора '+name);button.append(caption);return button
+ setIcon(button,'eye','Вернуть автора '+displayName(name));button.append(caption);return button
 }
-// Возврат со страницы автора восстанавливает контекст, в котором открыли ролик.
-let returnPoint=null;
-function visitCreator(v){
- const origin={id:v.id,pos:$('player').currentTime||0,scroll:window.scrollY||0,
-  counted:!!ratingView?.counted,page,who,limit,query:search.value,category:filter.value,
-  selectedTag,sortField,reverseSort,onlyFollowing,previous:returnPoint};
- screen('catalog');
- go('authors',v.author,origin)
+const trail=[],telegramBack=window.Telegram?.WebApp?.BackButton;
+let current='catalog',pickKind='video',pickLimit=24,editing=null,editingAuthor='',fillCharacters;
+function remember(){
+ const entry={screen:current,page,who,limit,query:search.value,category:filter.value,selectedTag,sortField,reverseSort,onlyFollowing,scroll:window.scrollY||0};
+ if(current==='watch')Object.assign(entry,{id:ratingView?.id,pos:$('player').currentTime||0,counted:!!ratingView?.counted,src:ratingView?.item?.src});
+ if(current==='picker')Object.assign(entry,{kind:pickKind,text:$('pickSearch').value,shown:pickLimit});
+ if(current==='editor')Object.assign(entry,{edit:editing?.id,draft:videoDraft(),file:chosenFile});
+ if(current==='profileEditor')Object.assign(entry,{author:editingAuthor,profile:profileDraft()});
+ if(current!=='login')trail.push(entry);
 }
-function backFromAuthor(){
- const from=returnPoint;
- if(!from){go('authors');window.scrollTo(0,0);return}
- page=from.page;who=from.who;limit=from.limit;search.value=from.query;filter.value=from.category;
- selectedTag=from.selectedTag;sortField=from.sortField;reverseSort=from.reverseSort;
- onlyFollowing=from.onlyFollowing;returnPoint=from.previous;
- updateSort();render();
- const v=items.find(row=>row.id===from.id);
- if(v){watch(v,from);window.scrollTo(0,from.scroll)}
- else msg('Видео больше недоступно')
-}
-const telegramBack=window.Telegram?.WebApp?.BackButton;
 function syncBack(){
- if(!telegramBack)return;
- const visible=!$('watch').hidden||(!$('catalog').hidden&&!!who);
- try{if(visible)telegramBack.show();else telegramBack.hide()}catch{}
+ const visible=trail.length>0;
+ $('backPage').hidden=!visible;
+ try{if(visible||drawer.open)telegramBack?.show();else telegramBack?.hide()}catch{}
 }
-try{telegramBack?.onClick(()=>{
- if(drawer.open){closeDrawer();return}
- if(!$('watch').hidden)home();
- else if(!$('catalog').hidden&&who)backFromAuthor()
-})}catch{}
+function previous(){
+ if(busy)return;
+ if(drawer.open){closeDrawer();syncBack();return}
+ if(!suggestions.hidden||!sortMenu.hidden||!$('categoryMenu').hidden||!$('columns').hidden){closeMenus();return}
+ while(trail.length){
+  const s=trail.pop();
+  if(!token&&!['watch','catalog'].includes(s.screen))continue;
+  page=s.page;who=s.who;limit=s.limit;search.value=s.query;filter.value=s.category;
+  selectedTag=s.selectedTag;sortField=s.sortField;reverseSort=s.reverseSort;onlyFollowing=s.onlyFollowing;updateSort();
+  if(s.screen==='watch'){
+   const v=items.find(x=>x.id===s.id);if(!v)continue;
+   if(v.src!==s.src)s.pos=0;
+   watch(v,s)
+  }else if(s.screen==='catalog'){screen('catalog');render()}
+  else if(s.screen==='hub')showHub();
+  else if(s.screen==='picker')openPicker(s.kind,s);
+  else if(s.screen==='profileEditor')editProfile(s.author,s);
+  else if(s.screen==='editor'){
+   const video=items.find(x=>x.id===s.edit);
+   if(s.edit&&!video)continue;
+   editMedia(video||null,s)
+  }else continue;
+  window.scrollTo(0,s.scroll);return
+ }
+ screen('catalog');go('all')
+}
+$('backPage').onclick=previous;
+try{telegramBack?.onClick(previous)}catch{}
+function visitCreator(v){navigate('authors',v.author)}
+function toggleSections(open){
+ $('sections').hidden=!open;
+ $('sectionsButton').setAttribute('aria-expanded',String(open))
+}
+$('sectionsButton').onclick=()=>toggleSections($('sections').hidden);
+toggleSections(false);
+const profileTable='/rest/v1/am_author_profiles';
+let profiles=new Map(),profilesReady=false,chosenFile=null,expired=false;
+function displayName(key){return profiles.get(key)?.display_name||key}
+function authorKeys(){return [...new Set([...items.map(v=>v.author),...profiles.keys()])].sort((a,b)=>collation.compare(displayName(a),displayName(b)))}
+function authorKey(text){
+ const keys=authorKeys();
+ return keys.find(k=>k===text)||keys.find(k=>displayName(k)===text)||text
+}
+function patreonURL(text){
+ const raw=String(text||'').trim();if(!raw)return '';
+ try{
+  const url=new URL(/^https:\/\//i.test(raw)?raw:'https://'+raw);
+  if(url.protocol!=='https:'||!['patreon.com','www.patreon.com'].includes(url.hostname)||url.username||url.password||url.port)return '';
+  const path=url.pathname.replace(/\/+$/,'').replace(/^(\/c\/[^/]+)\/(posts|about|membership)$/i,'$1');
+  if(path==='/user'){
+   const id=url.searchParams.get('u');
+   return /^\d+$/.test(id||'')?'https://www.patreon.com/user?u='+id:''
+  }
+  if(!/^\/(?:c\/)?[a-z0-9_.-]+$/i.test(path)||/^\/(login|join|posts|checkout|c|redirect|oauth|logout|settings)$/i.test(path))return '';
+  return 'https://www.patreon.com'+path
+ }catch{return ''}
+}
+async function loadProfiles(){
+ const next=new Map();
+ try{
+  for(let offset=0;;offset+=100){
+   const batch=await api(profileTable+'?select=author_key,display_name,bio,patreon&order=author_key.asc&limit=100&offset='+offset);
+   if(!Array.isArray(batch))throw Error();
+   for(const p of batch)if(p.author_key)next.set(p.author_key,p);
+   if(batch.length<100)break
+  }
+  profiles=next;profilesReady=true
+ }catch{profilesReady=false}
+}
+function showProfile(){
+ const p=current==='catalog'&&who&&page==='authors'?profiles.get(who):null;
+ const url=patreonURL(p?.patreon),link=$('patreonLink');
+ $('profileText').textContent=p?.bio||'';
+ link.hidden=!url;link.removeAttribute('href');link.onclick=null;
+ if(url){
+  link.href=url;
+  link.onclick=e=>{
+   const tg=window.Telegram?.WebApp;
+   if(tg?.initData&&tg.openLink){e.preventDefault();tg.openLink(url)}
+  }
+ }
+ $('editThisAuthor').hidden=!(current==='catalog'&&who&&token&&profilesReady);
+ $('profileInfo').hidden=!who||(!url&&!p?.bio&&$('editThisAuthor').hidden);
+}
+function accountState(){
+ const active=!!token;
+ const caption=active?'Кабинет':'Админка';
+ setIcon($('admin'),'people',caption);$('admin').append(caption)
+}
+function showHub(){
+ if(!owner||!token)return;
+ accountState();screen('hub');
+ $('totalsAdmin').textContent='Видео · '+items.length+'　 Авторы · '+authorKeys().length;
+ $('upgradeNotice').hidden=profilesReady;
+ $('manageMedia').disabled=$('manageAuthors').disabled=!profilesReady
+}
+function enterAdmin(){
+ if(!owner||busy)return;
+ remember();if(token)showHub();else screen('login')
+}
+function endSession(){
+ if(busy){expired=true;return}
+ clearTimeout(expiry);token='';expired=false;accountState();
+ clearFile();chosenFile=null;editing=null;
+ $('editor').reset();$('login').reset();$('profileEditor').reset();
+ for(let i=trail.length-1;i>=0;i--)if(!['catalog','watch'].includes(trail[i].screen))trail.splice(i,1);
+ if(current==='watch'){actions(ratingView.item);syncBack()}
+ else if(current==='catalog')render();
+ else previous()
+}
+function openPicker(kind,from){
+ if(!token||busy||!profilesReady)return;
+ if(!from)remember();
+ pickKind=kind;pickLimit=from?.shown||24;
+ screen('picker');
+ $('pickSearch').value=from?.text||'';
+ $('pickHeading').textContent=kind==='video'?'Изменить видео':'Страницы авторов';
+ $('pickSearch').placeholder=kind==='video'?'Название или автор':'Имя автора';
+ drawPicker()
+}
+function drawPicker(){
+ const list=$('pickRows'),q=$('pickSearch').value.trim().toLowerCase();
+ list.replaceChildren();
+ const videos=pickKind==='video',counts=new Map();
+ for(const v of items)counts.set(v.author,(counts.get(v.author)||0)+1);
+ const choices=(videos?items:authorKeys()).filter(v=>(videos?v.title+' '+displayName(v.author)+' '+v.author:displayName(v)+' '+v).toLowerCase().includes(q));
+ for(const item of choices.slice(0,pickLimit)){
+  const row=btn('',()=>videos?editMedia(item):editProfile(item));
+  const title=document.createElement('span'),sub=document.createElement('small');
+  title.textContent=videos?item.title:displayName(item);
+  sub.textContent=videos?displayName(item.author)+' · '+item.category:'Видео · '+(counts.get(item)||0);
+  title.append(sub);row.append(title);list.append(row)
+ }
+ if(!choices.length)list.append(q?'Совпадений нет':'Сначала загрузи видео.');
+ $('pickMore').hidden=choices.length<=pickLimit
+}
+function profileDraft(){
+ return {display_name:$('profileName').value.trim(),bio:$('profileBio').value.trim(),patreon:$('profilePatreon').value.trim()}
+}
+function editProfile(key,from){
+ if(!owner||!token||busy||!profilesReady||!key)return;
+ if(!from)remember();
+ editingAuthor=key;
+ const p=from?.profile||profiles.get(key);
+ screen('profileEditor');
+ $('keyHint').textContent='Исходный ник · '+key;
+ $('profileName').value=p?.display_name??key;
+ $('profileBio').value=p?.bio||'';
+ $('profilePatreon').value=p?.patreon||''
+}
+function lockForm(id,lock){
+ busy=lock;for(const field of $(id).elements)field.disabled=lock;
+ if(!lock&&expired){endSession();msg('Сеанс завершён. Войди снова.')}
+}
+async function saveAuthor(e){
+ e.preventDefault();
+ if(!owner||!token||busy||current!=='profileEditor'||!editingAuthor)return;
+ const p={author_key:editingAuthor,...profileDraft()};
+ if(!p.display_name)return msg('Введи имя автора.');
+ if(authorKeys().some(k=>k!==editingAuthor&&[k,displayName(k)].some(n=>n.toLowerCase()===p.display_name.toLowerCase())))return msg('Это имя уже есть у другого автора.');
+ if(p.patreon&&!patreonURL(p.patreon))return msg('Вставь ссылку на профиль Patreon, например https://www.patreon.com/c/username');
+ p.patreon=patreonURL(p.patreon);
+ lockForm('profileEditor',true);
+ try{
+  const saved=await api(profileTable+'?on_conflict=author_key','POST',p,'resolution=merge-duplicates,return=representation');
+  if(saved?.[0]?.author_key!==p.author_key)throw Error('Не удалось подтвердить сохранение страницы.');
+  profiles.set(p.author_key,saved[0]);
+  lockForm('profileEditor',false);if(!token)return;
+  previous();msg('Страница автора сохранена.')
+ }catch(err){lockForm('profileEditor',false);error(err)}
+}
+$('addMedia').onclick=()=>editMedia(null);
+$('manageMedia').onclick=()=>openPicker('video');
+$('manageAuthors').onclick=()=>openPicker('author');
+$('pickSearch').oninput=()=>{pickLimit=24;drawPicker()};
+$('pickMore').onclick=()=>{pickLimit+=24;drawPicker()};
+$('editThisAuthor').onclick=()=>editProfile(who);
+$('profileEditor').onsubmit=saveAuthor;
+$('signOut').onclick=()=>{if(!busy&&token)endSession()};
+function videoDraft(){
+ return {title:$('title').value.trim(),author:$('author').value.trim(),category:$('category').value,tags:collectCharacters()}
+}
+function editMedia(video,from){
+ if(!owner||!token||busy||(video&&!profilesReady))return;
+ if(!from)remember();
+ editing=video;chosenFile=null;
+ clearFile();$('editor').reset();
+ screen('editor');
+ const draft=from?.draft||video;
+ $('file').required=!video;
+ $('mediaTitle').textContent=video?'Изменить видео':'Загрузить видео';
+ $('hint').textContent=video?'Чтобы сохранить текущий MP4, оставь поле файла пустым. Новый файл заменит старый. Лимит 50 МБ.':'Публикация в общем каталоге · MP4 до 50 МБ.';
+ $('title').value=draft?.title||'';
+ $('author').value=from?draft.author:displayName(video?.author)||'';
+ $('authorNames').replaceChildren(...authorKeys().map(k=>new Option(displayName(k),displayName(k))));
+ $('category').value=draft?.category||categories[0];
+ fillCharacters(draft?videoTags(draft).pairs:[]);
+ $('save').textContent=video?'Сохранить изменения':'Опубликовать для всех';
+ $('save').disabled=!video;
+ if(from?.file)pickFile(from.file,true);
+ else if(video)showCurrent(video)
+}
+function showCurrent(video){
+ const p=$('preview');p.onloadedmetadata=null;p.onerror=null;
+ p.hidden=false;p.style.display='block';p.src=video.src;
+ $('size').textContent='Текущий файл';$('save').disabled=false
+}
+function pickFile(f,restoring=false){
+ clearFile();chosenFile=null;msg();
+ if(!f){if(editing)showCurrent(editing);return}
+ if(!/\.mp4$/i.test(f.name)||!f.size||f.size>50000000){
+  $('file').value='';if(editing)showCurrent(editing);return msg('Выбери MP4 до 50 МБ.')
+ }
+ if(!editing&&!restoring&&!$('title').value.trim())$('title').value=f.name.slice(0,-4).slice(0,90);
+ const p=$('preview'),url=preview=URL.createObjectURL(f);
+ p.hidden=false;p.style.display='block';
+ p.onloadedmetadata=()=>{
+  if(preview!==url||!p.videoWidth)return;
+  chosenFile=f;$('file').required=false;
+  $('size').textContent=f.name+' · '+(f.size/1e6).toFixed(2)+' МБ · '+p.videoWidth+' × '+p.videoHeight;
+  $('save').disabled=false
+ };
+ p.onerror=()=>{
+  if(preview!==url)return;
+  clearFile();chosenFile=null;$('file').value='';
+  if(editing)showCurrent(editing);
+  msg('Видео не открывается. Попробуй MP4 с H.264.')
+ };
+ p.src=url
+}
+const mediaKey=v=>v.media_id||v.id;
+function mediaSrc(v){return base+'/storage/v1/object/public/am-demo/'+mediaKey(v)+'.mp4'}
+async function removeMediaFile(key){
+ const result=await api('/storage/v1/object/am-demo','DELETE',{prefixes:[key+'.mp4']});
+ return Array.isArray(result)&&result.some(row=>row.name===key+'.mp4')
+}
+async function saveMedia(e){
+ e.preventDefault();
+ if(!owner||!token||busy||current!=='editor'||$('save').disabled)return;
+ const v=videoDraft(),old=editing,f=chosenFile;
+ const mediaKeyBefore=old?mediaKey(old):null;
+ if(!v.title||!v.author)return msg('Заполни название и автора.');
+ if(!old&&!f)return msg('Выбери видео.');
+ if(old&&f&&!confirm('Заменить MP4 у этой публикации? После сохранения старый файл будет удалён.'))return;
+ v.author=authorKey(v.author);
+ if(old&&!v.tags&&videoTags(old).legacy.length)v.tags=old.tags;
+ const id=old?.id||crypto.randomUUID(),fileId=f?(old?crypto.randomUUID():id):null;
+ if(!old)v.id=id;else if(f)v.media_id=fileId;
+ let uploaded=false,committed=false,warning='';
+ lockForm('editor',true);msg('Сохраняю видео…');
+ try{
+  if(f){await api(storage+fileId+'.mp4','POST',f);uploaded=true}
+  const path=old?table+'?id=eq.'+id+'&media_id='+(old.media_id?'eq.'+old.media_id:'is.null'):table;
+  const result=await api(path,old?'PATCH':'POST',v,'return=representation');
+  if(result?.[0]?.id!==id)throw Error('Сохранение не подтверждено. Обнови каталог перед повторной попыткой.');
+  committed=true;
+  const row=result[0];row.src=mediaSrc(row);
+  if(old){
+   Object.assign(old,row);
+   if(f){
+    if(prefs[id]){prefs[id].pos=0;persist()}
+    try{if(!await removeMediaFile(mediaKeyBefore))throw Error()}
+    catch{warning=' Старый MP4 остался в Storage. Проверь файл '+mediaKeyBefore+'.mp4.'}
+   }
+  }else items.unshift({...row,likes:0,dislikes:0,views:0,average:null,votes:0});
+  chosenFile=null;editing=null;clearFile();$('editor').reset();
+  lockForm('editor',false);
+  if(token)previous();
+  msg((old?'Изменения сохранены.':'Видео опубликовано.')+warning)
+ }catch(err){
+  lockForm('editor',false);
+  if(!committed&&uploaded)msg(err.message+' Проверь файл в Storage перед повторной загрузкой · '+fileId+'.mp4');
+  else error(err)
+ }
+}
+async function deleteMedia(v){
+ if(!owner||!token||busy||!confirm('Удалить видео «'+v.title+'»?'))return;
+ busy=true;
+ try{
+  const result=await api(table+'?id=eq.'+v.id,'DELETE',null,'return=representation');
+  if(result?.[0]?.id!==v.id)throw Error('Удаление не подтверждено. Обнови каталог.');
+  items=items.filter(item=>item.id!==v.id);
+  const removed=await removeMediaFile(mediaKey(result[0])).catch(()=>false);
+  busy=false;previous();msg(removed?'Видео удалено.':'Запись удалена. Проверь оставшийся файл в Storage · '+mediaKey(result[0])+'.mp4')
+ }catch(err){error(err)}
+ finally{busy=false;if(expired)endSession()}
+}
 function updateFollow(){
  updateAuthorVisibility();
  for(const [button,author] of [[$('authorFollow'),who],[$('videoFollow'),playerAuthor]]){
   const active=following.has(author);
   button.hidden=!author;
   button.textContent=active?'Вы подписаны':'Подписаться';
-  button.title=active?'Отписаться от '+author:'Подписаться на '+author;
+  button.title=active?'Отписаться от '+displayName(author):'Подписаться на '+displayName(author);
   button.setAttribute('aria-label',button.title);
   button.setAttribute('aria-pressed',String(active))
  }
@@ -787,7 +1128,7 @@ function suggest(rows,people,q){
   matches.set(k,{value,type,rank:k===q?0:i===0?1:2})
  }
  for(const v of rows){
-  add(v.author,'Автор');
+  add(displayName(v.author),'Автор');
   if(people)continue;
   add(v.title,'Название');
   const info=videoTags(v);
@@ -854,7 +1195,7 @@ filter.onchange=()=>{limit=12;closeSuggestions();render()};
 function render(typing=false){
 let g=$('grid'),q=$('search').value.toLowerCase().trim(),cat=$('filter').value,sort=sortField||'date',people=authorList();
 for(let id of Object.keys(titles))$(id).classList.toggle('on',id===page);
-$('label').textContent=who||titles[page];sortBox.hidden=people||page==='recent';$('search').placeholder=people?'Поиск автора':'Название, автор, персонаж, аниме или игра';
+$('label').textContent=displayName(who)||titles[page];showProfile();sortBox.hidden=people||page==='recent';$('search').placeholder=people?'Поиск автора':'Название, автор, персонаж, аниме или игра';
 updateFollow();updateCategory();
 $('onlyFollowing').hidden=!people||page==='muted';
 $('onlyFollowing').setAttribute('aria-pressed',String(onlyFollowing));
@@ -865,19 +1206,17 @@ else if(!people)sorted(rows,sort,reverseSort);
 lazy?.disconnect();g.replaceChildren();
 if(people){let m=new Map();for(let v of rows)m.set(v.author,(m.get(v.author)||0)+(hidden.has(v.id)?0:1));rows=[...m].sort((a,b)=>b[1]-a[1])}
 $('count').textContent=(people?'Авторов':'Видео')+' · '+rows.length;
-$('authorBack').hidden=!who;
-$('authorBack').textContent=returnPoint?'← К видео':'← Все авторы';
-$('authorBack').onclick=backFromAuthor;syncBack();
+syncBack();
 $('next').hidden=rows.length<=limit;
 if(!rows.length){let d=document.createElement('div');d.className='empty';d.textContent=who&&hiddenAuthors.has(who)?'Автор скрыт. Нажми на значок глаза рядом с именем, чтобы вернуть его видео.':q||cat?'Совпадений нет. Сбрось фильтры.':page==='muted'?'Здесь появятся авторы, которых ты скроешь.':people&&onlyFollowing?'Пока нет подписок. Открой страницу автора и нажми «Подписаться».':page==='concealed'?'Здесь появятся видео, которые ты скроешь.':page==='recent'?'Здесь появятся просмотренные видео.':page==='fav'?'Нажми на значок закладки на карточке, чтобы сохранить видео.':'Пока нет публикаций.';d.insertAdjacentHTML('afterbegin','<svg aria-hidden="true"><use href="#i-search"/></svg>');g.append(d)}
 for(let v of rows.slice(0,limit)){
 if(page==='muted'){g.append(restoreAuthor(v[0]));continue}
-if(people){let b=btn('',()=>{go('authors',v[0]);window.scrollTo(0,0)},'person');b.innerHTML='<strong></strong><span></span>';b.firstChild.textContent=v[0].slice(0,1).toUpperCase();let n=document.createElement('small');n.textContent='Видео · '+v[1]+(following.has(v[0])?' · Вы подписаны':'');b.lastChild.append(v[0],n);g.append(b);continue}
+if(people){let b=btn('',()=>navigate('authors',v[0]),'person');b.innerHTML='<strong></strong><span></span>';b.firstChild.textContent=displayName(v[0]).slice(0,1).toUpperCase();let n=document.createElement('small');n.textContent='Видео · '+v[1]+(following.has(v[0])?' · Вы подписаны':'');b.lastChild.append(displayName(v[0]),n);g.append(b);continue}
 let a=document.createElement('article'),t=btn('',()=>watch(v),'tile');
 t.setAttribute('aria-label','Смотреть '+v.title);t.innerHTML='<video muted playsinline preload="metadata"></video><span>▶</span>';
 let p=t.firstChild;p.muted=true;p.onloadedmetadata=()=>{if(isFinite(p.duration))t.lastChild.textContent=Math.floor(p.duration/60)+':'+String(Math.floor(p.duration%60)).padStart(2,'0');const pos=prefs[v.id]?.pos;if(pos>0&&p.duration>pos){const line=document.createElement('i');line.className='progress';line.style.width=(pos/p.duration*100)+'%';t.append(line)}};p.dataset.src=v.src+'#t=0.1';if(lazy)lazy.observe(p);else p.src=p.dataset.src;
 let d=document.createElement('div'),h=btn('',()=>watch(v),'headline'),m=document.createElement('small');m.textContent=v.category;h.textContent=v.title;h.onclick=()=>watch(v);
-let f=btn('',()=>change(v,'fav',true),'side');setIcon(f,'bookmark',prefs[v.id]?.fav?'Убрать из избранного':'В избранное');f.classList.toggle('on',!!prefs[v.id]?.fav);f.setAttribute('aria-pressed',String(!!prefs[v.id]?.fav));let by=document.createElement('div');by.className='byline';by.append(btn(v.author,()=>{go('authors',v.author);window.scrollTo(0,0)},'link'),m);d.className='caption';d.append(h,by,cardStats(v));
+let f=btn('',()=>change(v,'fav',true),'side');setIcon(f,'bookmark',prefs[v.id]?.fav?'Убрать из избранного':'В избранное');f.classList.toggle('on',!!prefs[v.id]?.fav);f.setAttribute('aria-pressed',String(!!prefs[v.id]?.fav));let by=document.createElement('div');by.className='byline';by.append(btn(displayName(v.author),()=>navigate('authors',v.author),'link'),m);d.className='caption';d.append(h,by,cardStats(v));
 if(page==='concealed'){
  const restore=btn('',()=>{togglePreference(hidden,v.id);render()},'restore');
  setIcon(restore,'eye','Вернуть видео');restore.append('Вернуть');d.append(restore)
@@ -903,10 +1242,11 @@ function actions(v){let box=$('buttons');box.replaceChildren();for(const [icon,l
  box.append(b);
 }
 let dl=document.createElement('a');dl.href=v.src+'?download='+encodeURIComponent(v.title+'.mp4');dl.innerHTML='<svg aria-hidden="true"><use href="#i-down"/></svg>Скачать MP4';dl.target='_blank';dl.rel='noopener';dl.setAttribute('aria-label','Скачать MP4');box.append(dl,visibilityButton(v));
-if(token)box.append(btn('Удалить',async()=>{if(!token||busy||!confirm('Удалить видео «'+v.title+'»?'))return;busy=true;try{if(cloud){await api('/storage/v1/object/am-demo','DELETE',{prefixes:[v.id+'.mp4']});await api(table+'?id=eq.'+v.id,'DELETE')}else await local('delete',v.id);await load();busy=false;home()}catch(e){error(e)}finally{busy=false}},'danger'))}
+if(token&&profilesReady)box.append(btn('Изменить',()=>editMedia(v)));
+if(token)box.append(btn('Удалить',()=>deleteMedia(v),'danger'))}
 function authorBlock(v){
  const b=btn('',()=>visitCreator(v),'creator');
- const name=v.author.trim()||'Автор';
+ const name=displayName(v.author).trim()||'Автор';
  b.setAttribute('aria-label','Открыть страницу автора '+name);
  const avatar=document.createElement('span');
  avatar.className='avatar';
@@ -997,6 +1337,7 @@ function countPlayback(state){
  return submitRating(state,null,null,true)
 }
 function watch(v,from=null){
+if(!from)remember();
 screen('watch');$('heading').textContent=v.title;
 authorBlock(v);const state=loadRating(v);
 if(from)state.counted=from.counted;
@@ -1046,30 +1387,25 @@ async function setupOwner(){
  if(!r.ok)return;
  const result=await r.json();
  if(!result.forms)return;
- $('studio').innerHTML=result.forms;
+ $('studio').innerHTML=result.forms.replace('<h1>Добавить видео</h1>','<h1 id="mediaTitle">Добавить видео</h1>');
+ if(!$('mediaTitle'))$('editor').querySelector('h1').id='mediaTitle';
+ $('author').setAttribute('list','authorNames');
  installCharacters();
 $('category').replaceChildren(...categories.map(c=>new Option(c,c)));
 $('category').value=categories[0];
  owner=true;
- document.querySelectorAll('.back').forEach(b=>b.onclick=home);
+
  $('admin').hidden=$('catalog').hidden;
-$('hint').textContent=cloud?'Публичная публикация • MP4 до 50 МБ. Только свои нейтральные тестовые видео.':'MP4 до 100 МБ • Файл останется в памяти этого браузера. У каждого посетителя своя тестовая панель.';
-$('save').textContent=cloud?'Опубликовать для всех':'Сохранить на устройстве';
-$('admin').onclick=admin;$('logout').onclick=()=>{if(!busy){clearTimeout(expiry);token='';home()}};
+$('admin').onclick=enterAdmin;
+$('logout').onclick=$('signOut').onclick;
 $('login').onsubmit=async e=>{e.preventDefault();if(!owner||busy||$('login').hidden)return;busy=true;try{let u=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value,password:$('pass').value});$('pass').value='';if(!u.access_token)throw Error('Ошибка входа');
 let check=await fetch(base+'/rest/v1/rpc/am_owner',{method:'POST',headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+u.access_token,'Content-Type':'application/json'},body:'{}'});
-if(!check.ok||await check.json()!==true)throw Error('Нет прав администратора');token=u.access_token;expiry=setTimeout(()=>{token='';$('admin').hidden=true;if(!busy)home();msg('Сеанс завершён. Войди снова.')},1000*(u.expires_in||3600));busy=false;admin()}catch(e){token='';error(e)}finally{busy=false}};
-$('file').onchange=()=>{clearFile();msg();let f=$('file').files[0];if(!f)return;
-if(!/\.mp4$/i.test(f.name)||!f.size||f.size>(cloud?50:100)*1000000)return msg('Выбери MP4 подходящего размера');
-$('title').value=f.name.slice(0,-4).slice(0,90);let p=$('preview');preview=URL.createObjectURL(f);p.hidden=false;p.style.display='block';p.onloadedmetadata=()=>{if(!preview||!p.videoWidth)return;$('size').textContent=(f.size/1e6).toFixed(2)+' МБ · '+p.videoWidth+' × '+p.videoHeight;$('save').disabled=false};p.onerror=()=>{if(preview){$('save').disabled=true;msg('Видео не открывается. Попробуй MP4 с H.264.')}};p.src=preview};
-$('editor').onsubmit=async e=>{e.preventDefault();if(!token||busy||$('save').disabled)return;
-let v={id:crypto.randomUUID()};for(let k of ['title','author','category'])v[k]=$(k).value.trim();
-v.tags=collectCharacters();
-if(!v.title||!v.author)return msg('Заполни название и автора');
-let f=$('file').files[0];busy=true;for(let el of $('editor').elements)el.disabled=true;msg('Сохраняю видео…');
-try{if(cloud){await api(storage+v.id+'.mp4','POST',f);try{await api(table,'POST',v)}catch(err){throw Error(err.message+' Проверь файл в Storage: '+v.id+'.mp4')}}else await local('put',{...v,created_at:Date.now(),blob:f.slice(0,f.size,'video/mp4')});
-$('search').value=$('filter').value='';go('all');await load();busy=false;home();msg(cloud?'Видео опубликовано':'Видео сохранено на этом устройстве')}catch(err){error(err)}finally{busy=false;for(let el of $('editor').elements)el.disabled=false;$('save').disabled=!preview}};
-
+if(!check.ok||await check.json()!==true)throw Error('Нет прав администратора');token=u.access_token;
+ expiry=setTimeout(()=>{endSession();msg('Сеанс завершён. Войди снова.')},1000*(u.expires_in||3600));
+ busy=false;showHub()
+ }catch(e){token='';error(e)}finally{busy=false}};
+ $('file').onchange=()=>pickFile($('file').files[0]);
+ $('editor').onsubmit=saveMedia
 }
 setupOwner().catch(()=>{});
 </script></body></html>
