@@ -360,7 +360,27 @@ nav button.on{background:linear-gradient(100deg,#7841dc,#6131b6);color:white}
 #postLink[aria-invalid=true]{border-color:#dd8b9f}
 #coverPreview{width:min(100%,320px);display:block;border-radius:12px;margin:12px 0}
 #sourceType{width:100%}
-</style><body><svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M9.8 5.3a11 11 0 0 1 2.2-.2c5.3 0 8.8 4.6 10 6.9a17 17 0 0 1-3 4M6.4 6.5A16 16 0 0 0 2 12c1.2 2.3 4.7 6.9 10 6.9a10 10 0 0 0 5.6-1.4M10 10a3 3 0 0 0 4 4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 16 16.5 3.5a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1ZM14 6l4 4"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h13M3 19h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM10 9l5 3-5 3Z"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><path d="M15 20v-1a6 5 0 0 0-12 0v1M12.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM16 4a3.5 3.5 0 0 1 0 7M17 14q5 1 5 6"/></symbol><symbol id="i-like" viewBox="0 0 24 24"><path d="M7 21H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3ZM7 9l4-5 1-3a3 3 0 0 1 3 3l-1 5h6a2 2 0 0 1 2 2.4l-1.8 8A2 2 0 0 1 18.25 21H7Z"/></symbol>
+.bell{width:44px;min-height:44px;border-radius:13px;padding:0;color:#d6c6f4}
+.bell svg{width:21px;height:21px}
+.bell[aria-pressed=true]{background:#42266a;color:#ecdfff;border-color:#a273ff}
+.bell[aria-pressed=true] svg{fill:#a677fb66}
+.bell[aria-busy=true]{opacity:.55;cursor:progress}
+.followGroup{display:inline-flex;gap:7px;align-items:center;flex-wrap:wrap}
+.followGroup:has(.follow[hidden]){display:none}
+.cardTags{display:flex;max-width:100%;align-items:center;gap:6px;margin-top:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#584473 transparent}
+.cardTags::-webkit-scrollbar{height:3px}
+.miniTag{font-size:12px;font-weight:500;line-height:1.4;letter-spacing:0;color:#ceb7fd;white-space:nowrap;flex:none;max-width:100%;overflow:hidden;display:block;text-overflow:ellipsis;border:0;padding:3px 7px;min-height:23px;background:#251c38;border-radius:6px}
+.cardTags+.byline{margin-top:2px}
+#grid.dense .miniTag{font-size:11px;min-height:21px;padding:2px 5px}
+#typeBox{display:block;margin:14px 0}
+#typeChoices{display:grid;grid-template-columns:1.3fr 1fr 1fr;padding:4px;gap:4px;background:#110e1b;border:1px solid #383045;border-radius:14px;margin-top:7px}
+.typeChoice{font-size:14px;font-weight:600;min-height:42px;color:#c4bcd5;background:none;border:none;padding:7px 4px;border-radius:10px}
+.typeChoice[aria-pressed=true]{color:white;background:linear-gradient(115deg,#854bef,#6434c4)}
+@media(max-width:420px){.headingRow{column-gap:9px}.followGroup{gap:6px}.bell{width:41px}#authorLine{row-gap:10px}.typeChoice{font-size:13px}}
+#followNotice{position:fixed;left:50%;bottom:calc(20px + var(--bottom));transform:translateX(-50%);width:max-content;max-width:min(480px,92vw);border:1px solid #a787e955;padding:12px 16px;box-shadow:0 5px 28px #07040c66;background:#241d35;color:#f3edff;font-size:14px;line-height:1.45;overflow-wrap:anywhere;border-radius:14px;pointer-events:none;z-index:45}
+</style><body><svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-bell-on" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 8H4c0-2 2-3 2-8Zm4 11q2 3 4 0M3 4l-2 4m20-4 2 4"/></symbol>
+<symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 8H4c0-2 2-3 2-8Zm4 11q2 3 4 0"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M9.8 5.3a11 11 0 0 1 2.2-.2c5.3 0 8.8 4.6 10 6.9a17 17 0 0 1-3 4M6.4 6.5A16 16 0 0 0 2 12c1.2 2.3 4.7 6.9 10 6.9a10 10 0 0 0 5.6-1.4M10 10a3 3 0 0 0 4 4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 16 16.5 3.5a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1ZM14 6l4 4"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h13M3 19h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM10 9l5 3-5 3Z"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><path d="M15 20v-1a6 5 0 0 0-12 0v1M12.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM16 4a3.5 3.5 0 0 1 0 7M17 14q5 1 5 6"/></symbol><symbol id="i-like" viewBox="0 0 24 24"><path d="M7 21H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3ZM7 9l4-5 1-3a3 3 0 0 1 3 3l-1 5h6a2 2 0 0 1 2 2.4l-1.8 8A2 2 0 0 1 18.25 21H7Z"/></symbol>
 <symbol id="i-dislike" viewBox="0 0 24 24"><path transform="translate(0 24) scale(1 -1)" d="M7 21H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3ZM7 9l4-5 1-3a3 3 0 0 1 3 3l-1 5h6a2 2 0 0 1 2 2.4l-1.8 8A2 2 0 0 1 18.25 21H7Z"/></symbol>
 <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5Z"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 4v5h5M3.5 9A9 9 0 1 1 4 16M12 7v5l3 2"/></symbol><symbol id="i-reload" viewBox="0 0 24 24"><path d="M21 4v6h-6M20.5 10A9 9 0 1 0 20 16"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M15 20v-5h5M4 15h5v5"/></symbol><symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-clear" viewBox="0 0 24 24"><path d="M5 7h14M5 17h14M9 4v6M15 14v6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v13M6 10l6 6 6-6M4 17v4h16v-4"/></symbol></svg>
 <header><button id="toggle" class="icon" title="Меню" aria-label="Меню" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu"/></svg></button><button id="brand" class="logo" aria-label="AH | Mixed — Видеотека"><svg aria-hidden="true" viewBox="0 0 36 36"><path fill="#8f50ff" d="M3 7Q3 1 9 4L31 15Q36 18 31 21L9 32Q3 35 3 29Z"/><path fill="#d7bbff" d="M11 4 25 11 18 15 11 11ZM11 32 25 25 18 21 11 25Z"/><path fill="white" d="M12 13 22 18 12 23Z"/></svg>AH<i></i><em>Mixed</em></button><button class="primary" hidden id="admin" aria-label="Админка"><svg aria-hidden="true"><use href="#i-people"/></svg>Админка</button><div id="gridBox">
@@ -380,10 +400,10 @@ nav button.on{background:linear-gradient(100deg,#7841dc,#6131b6);color:white}
 <button hidden id="signOut">Выйти из режима администратора</button>
 <p id="mode"></p></aside></dialog>
 <button hidden id="backPage" aria-label="Назад" title="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-<div id="status" role="alert"></div>
+<div id="status" role="alert"></div><div id="followNotice" role="status" aria-live="polite" hidden></div>
 <p id="upgradeNotice" hidden>Для обновления выполни 1-supabase.txt в SQL Editor и обнови каталог.</p>
 <main id="catalog"><div class="titlebar"><div><div class="headingRow"><span class="avatar" id="authorAvatar" aria-hidden="true" hidden></span><h1 id="label">Видеотека</h1>
-<button hidden id="authorFollow" class="follow primary">Подписаться</button>
+<div class="followGroup"><button hidden id="authorFollow" class="follow primary">Подписаться</button><button type="button" hidden class="bell" id="authorBell" aria-pressed="false" aria-label="Включить уведомления"></button></div>
 <button hidden id="muteAuthor" class="icon muteControl"></button>
 <button hidden id="onlyFollowing" aria-pressed="false">Только мои подписки</button></div><p id="count" aria-live="polite">Загрузка…</p></div>
 <div class="deck"><button id="reload" class="icon" title="Обновить" aria-label="Обновить" ><svg aria-hidden="true"><use href="#i-reload"/></svg></button></div></div>
@@ -434,8 +454,9 @@ nav button.on{background:linear-gradient(100deg,#7841dc,#6131b6);color:white}
  <button id="coverClear" hidden type="button">Убрать обложку</button>
  </div>
 </div>
+<div hidden id="typeBox"><small id="typeLabel">Тип анимации</small><input type="hidden" id="animationType"><div id="typeChoices" role="group" aria-labelledby="typeLabel"></div></div>
 <div id="studio"></div><section id="watch" hidden><h1 id="heading"></h1><div class="viewLine"><svg aria-hidden="true"><use href="#i-eye"/></svg><span id="plays" aria-live="polite"></span><span id="watchDuration" hidden></span></div><button id="channelOpen" class="tile channelTile" hidden></button><video id="player" controls playsinline></video>
-<div id="authorLine"><div id="details"></div><button class="follow primary" id="videoFollow">Подписаться</button></div>
+<div id="authorLine"><div id="details"></div><div class="followGroup"><button class="follow primary" id="videoFollow">Подписаться</button><button type="button" hidden class="bell" id="videoBell" aria-pressed="false" aria-label="Включить уведомления"></button></div></div>
 <p id="mutedNotice" role="status" hidden>Автор скрыт. Вернуть его можно в меню «Скрытые» → «Скрытые авторы».</p>
 <div class="row" id="buttons"></div>
 <p id="hideNote" role="status" hidden>Видео скрыто. Вернуть его можно здесь или в меню «Скрытые» → «Скрытые видео».</p>
@@ -450,7 +471,7 @@ const $=id=>document.getElementById(id),cloud=!!(PROJECT_URL||PUBLIC_KEY),base=P
 let owner=false,expiry,db,items=[],urls=[],token='',preview='',busy=false;
 const key='am2.'+(base||'local'),prefKey=key+'.personal.'+(window.Telegram?.WebApp?.initDataUnsafe?.user?.id||'guest'),categories=['Анимации','Арты'];
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(prefKey)||localStorage.getItem(key)||'{}')}catch{}
-$('mode').textContent=cloud?'Приватный канал · v0.8.3':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
+$('mode').textContent=cloud?'Приватный канал · v0.8.4':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
 
 function msg(s=''){$('status').textContent=s;if(s)window.scrollTo(0,0)}
 function error(e){msg(e.name==='QuotaExceededError'?'Недостаточно места. Попробуй файл поменьше.':e.message||'Не удалось сохранить данные')}
@@ -465,7 +486,7 @@ if(prefer)headers.Prefer=prefer;
 if(data)headers['Content-Type']=data instanceof Blob?(path.startsWith(hdStorage+'/')?'image/jpeg':'video/mp4'):'application/json';
 const r=await fetch(base+path,{method,headers,body:data instanceof Blob?data:JSON.stringify(data)});
 if(!r.ok){
- if(path.startsWith(hdStorage+'/'))throw Error('Не удалось загрузить обложку ('+r.status+'). Проверь права, лимиты Storage и обновление 0.8.3. Карточка не сохранена.');
+ if(path.startsWith(hdStorage+'/'))throw Error('Не удалось загрузить обложку ('+r.status+'). Проверь права, лимиты Storage и обновление 0.8.4. Карточка не сохранена.');
  if(r.status===409&&data?.tg_post)throw Error('Пост уже есть в каталоге. Обнови список.');
  if(path.startsWith('/rest/v1/am_author_profiles?')&&method==='POST'){
   const problem=await r.json().catch(()=>({}));
@@ -496,7 +517,7 @@ async function channelAPI(op,params={}){
  if(r.ok&&op==='fullCover')return r.blob();
  const data=await r.json().catch(()=>({}));
  if(!r.ok){
-  const reasons={session:'Закрой и заново открой приложение через Telegram.',membership:'Каталог доступен только участникам приватного канала.',telegram:'Не удалось проверить подписку. Проверь доступ бота к каналу и повтори попытку.',config:'Проверь настройки AM_CHANNEL_POST и AM_BOT_TOKEN в Supabase.',database:'Каталог недоступен. Проверь обновление базы 0.8.3.'};
+  const reasons={session:'Закрой и заново открой приложение через Telegram.',membership:'Каталог доступен только участникам приватного канала.',telegram:'Не удалось проверить подписку. Проверь доступ бота к каналу и повтори попытку.',config:'Проверь настройки AM_CHANNEL_POST и AM_BOT_TOKEN в Supabase.',database:'Каталог недоступен. Проверь обновление базы 0.8.4.'};
   if(r.status===403||r.status===401)denyCatalog(reasons[data.error]);
   throw Error(reasons[data.error]||'Не удалось открыть каталог. Проверь обновление am-rating и попробуй ещё раз.')
  }
@@ -806,10 +827,11 @@ async function totals(rows){
 }
 
 async function load(){
-let rows=[];for(let offset=0;;offset+=500){
+const revision=followVersion;let rows=[];for(let offset=0;;offset+=500){
 const result=await channelAPI('catalog',{offset});
-if(!Array.isArray(result.rows)||!Number.isSafeInteger(result.channel))throw Error('Обнови функцию am-rating до 0.8.3.');
+if(!Array.isArray(result.rows)||!Number.isSafeInteger(result.channel))throw Error('Обнови функцию am-rating до 0.8.4.');
 channel=result.channel;
+if(!offset&&revision===followVersion&&!pendingFollows.size)readFollows(result.subscriptions);
 rows.push(...result.rows);if(result.rows.length<500)break
 }
 coverCache.clear();
@@ -998,16 +1020,53 @@ function displayTags(v){
  line('Откуда',pairs.map(pair=>pair[1]),1);
  line('Теги',legacy,2)
 }
+// Совпадение с началом поля или отдельного слова. Учитываем кириллицу и латиницу.
+function prefixParts(raw,q){
+ const value=String(raw||'').trim(),lower=value.toLowerCase();
+ const parts=[];
+ if(lower.startsWith(q))parts.push(value);
+ for(const m of value.matchAll(/[\p{L}\p{M}\p{N}]+/gu)){
+  if(m[0].toLowerCase().startsWith(q))parts.push(m[0]);
+  else if(m.index&&lower.startsWith(q,m.index))parts.push(value.slice(m.index))
+ }
+ return parts
+}
+function searchFields(v,people){
+ const fields=[[displayName(v.author),'Автор']];
+ if(people)return fields;
+ fields.push([v.title,'Название']);
+ const {pairs,legacy}=videoTags(v);
+ for(const [character,source] of pairs)fields.push([character,'Персонаж'],[source,'Источник']);
+ for(const text of legacy)fields.push([text,'Тег']);
+ if(v.animation_type)fields.push([v.animation_type,'Тип']);
+ return fields
+}
 function matchesQuery(v,people,q){
  if(!q)return true;
- if(people)return displayName(v.author).toLowerCase().includes(q);
- const info=videoTags(v);
- if(selectedTag&&selectedTag.label===q){
-  const {kind}=selectedTag;
+ if(!people&&selectedTag&&selectedTag.label===q){
+  const {kind}=selectedTag,info=videoTags(v);
   const values=kind===2?info.legacy:info.pairs.map(pair=>pair[kind]);
   return values.some(x=>x.toLowerCase()===q)
  }
- return [v.title,displayName(v.author),...info.values].some(s=>s.toLowerCase().includes(q))
+ return searchFields(v,people).some(([value])=>prefixParts(value,q).length>0)
+}
+function cardTags(v){
+ const {pairs,legacy}=videoTags(v),used=new Set(),line=document.createElement('div');
+ line.className='cardTags';
+ function add(text,kind){
+  const label=text.toLowerCase();
+  if(!label||used.has(label))return;
+  used.add(label);
+  const tag=btn(text,()=>{
+   navigate('all');selectedTag={kind,label};search.value=text;render()
+  },'miniTag');
+  tag.title=text;
+  line.append(tag)
+ }
+ for(const p of pairs)add(p[0],0);
+ for(const p of pairs)add(p[1],1);
+ for(const t of legacy)add(t,2);
+ return used.size?line:null
 }
 function authorList(){return (page==='authors'&&!who)||page==='muted'}
 function updateAuthorVisibility(){
@@ -1336,8 +1395,23 @@ function editorTags(){
  if(!paired)return legacy.join(', ');
  return 'ah2:'+JSON.stringify({pairs:JSON.parse(paired.slice(4)),legacy})
 }
+function formatCategory(v){
+ return v.category==='Анимации'&&v.animation_type?v.category+' · '+v.animation_type:v.category
+}
+function syncType(){
+ $('typeBox').hidden=$('category').value!=='Анимации';
+ for(const b of $('typeChoices').children)b.setAttribute('aria-pressed',String(b.dataset.value===$('animationType').value))
+}
+function initType(){
+ $('category').closest('label').after($('typeBox'));
+ for(const value of ['','2D','3D']){
+  const b=btn(value||'Не указан',()=>{$('animationType').value=value;syncType()},'typeChoice');
+  b.type='button';b.dataset.value=value;$('typeChoices').append(b)
+ }
+ $('category').onchange=syncType
+}
 function videoDraft(){
- return {title:$('title').value.trim(),author:$('author').value.trim(),category:$('category').value,tags:editorTags()}
+ return {title:$('title').value.trim(),author:$('author').value.trim(),category:$('category').value,animation_type:$('category').value==='Анимации'?($('animationType').value||null):null,tags:editorTags()}
 }
 function editMedia(video,from){
  if(!owner||!channel||!token||busy||(video&&!profilesReady))return;
@@ -1355,6 +1429,7 @@ function editMedia(video,from){
  $('author').value=from?draft.author:displayName(video?.author)||'';
  $('authorNames').replaceChildren(...authorKeys().map(k=>new Option(displayName(k),displayName(k))));
  $('category').value=draft?.category||categories[0];
+ $('animationType').value=draft?.animation_type||'';syncType();
  const tags=draft?videoTags(draft):{pairs:[],legacy:[]};
  $('legacyLabel').hidden=!video||!videoTags(video).legacy.length;
  $('legacyTags').value=tags.legacy.join(', ');
@@ -1478,19 +1553,85 @@ async function deleteMedia(v){
  }catch(err){error(err)}
  finally{busy=false;if(expired)endSession()}
 }
+let noticeTimer;
+function followNotice(text){
+ const note=$('followNotice');
+ clearTimeout(noticeTimer);note.textContent=text;note.hidden=false;
+ noticeTimer=setTimeout(()=>{note.hidden=true},4600)
+}
+const bells=new Set(),remoteFollows=new Set(),pendingFollows=new Set();
+let followVersion=0;
+function applyFollow(row){
+ const author=row.author;
+ if(row.active){following.add(author);remoteFollows.add(author)}
+ else{following.delete(author);remoteFollows.delete(author)}
+ if(row.active&&row.bell)bells.add(author);else bells.delete(author)
+}
+function readFollows(list){
+ if(!Array.isArray(list))return;
+ bells.clear();remoteFollows.clear();
+ for(const row of list)applyFollow(row);
+ saveLibrary()
+}
 function updateFollow(){
  updateAuthorVisibility();
- for(const [button,author] of [[$('authorFollow'),who],[$('videoFollow'),playerAuthor]]){
-  const active=following.has(author);
+ for(const [prefix,author] of [['author',who],['video',playerAuthor]]){
+  const button=$(prefix+'Follow'),bell=$(prefix+'Bell');
+  const active=following.has(author),on=bells.has(author),pending=pendingFollows.has(author);
   button.hidden=!author;
+  button.disabled=pending;
   button.textContent=active?'Вы подписаны':'Подписаться';
   button.title=active?'Отписаться от '+displayName(author):'Подписаться на '+displayName(author);
   button.setAttribute('aria-label',button.title);
-  button.setAttribute('aria-pressed',String(active))
+  button.setAttribute('aria-pressed',String(active));
+  bell.hidden=!active||!author;bell.disabled=pending;
+  setIcon(bell,on?'bell-on':'bell-off',(on?'Выключить':'Включить')+' уведомления о новых видео · '+displayName(author));
+  bell.setAttribute('aria-pressed',String(on));
+  bell.setAttribute('aria-busy',String(pending))
  }
 }
-$('videoFollow').onclick=()=>{togglePreference(following,playerAuthor);updateFollow()};
-$('authorFollow').onclick=()=>{togglePreference(following,who);updateFollow()};
+function allowMessages(){
+ const tg=window.Telegram?.WebApp;
+ if(tg?.initDataUnsafe?.user?.allows_write_to_pm===true)return Promise.resolve(true);
+ if(!tg?.requestWriteAccess||!tg.isVersionAtLeast?.('6.9'))return Promise.resolve(false);
+ return new Promise(resolve=>{
+  let answered=false;
+  const finish=result=>{if(!answered){answered=true;clearTimeout(timer);resolve(result===true)}};
+  const timer=setTimeout(()=>finish(false),60000);
+  try{tg.requestWriteAccess(finish)}catch{finish(false)}
+ })
+}
+async function changeFollow(author,notify=false){
+ if(!author||!channel||pendingFollows.has(author)||notify&&!following.has(author))return;
+ const action=notify?(bells.has(author)?'off':'on'):(following.has(author)?'leave':'follow');
+ pendingFollows.add(author);followVersion++;updateFollow();
+ const send=async action=>{
+  const record=await channelAPI('subscription',{action,author});
+  if(record?.author!==author||typeof record.active!=='boolean'||typeof record.bell!=='boolean')throw Error();
+  applyFollow(record);saveLibrary()
+ };
+ try{
+  if(action==='on'){
+   if(!await allowMessages()){
+    followNotice('Уведомления не включены. Разреши сообщения от бота или нажми «Старт» в чате с ним и открой приложение заново.');return
+   }
+   // Перенос подписки, сделанной на этом устройстве до 0.8.4, без автоматического включения уведомлений.
+   if(!remoteFollows.has(author))await send('follow')
+  }
+  await send(action);
+  const name=displayName(author);
+  if(notify)followNotice(bells.has(author)?'Бот сообщит о новых видео · '+name:'Уведомления выключены · '+name);
+  else followNotice(action==='leave'?'Подписка и уведомления отключены · '+name:'Подписка оформлена · '+name+'. Нажми на колокольчик, чтобы получать сообщения.')
+ }catch{
+  if(channel)followNotice('Не удалось подтвердить изменение подписки. Обнови каталог и проверь состояние кнопки.')
+ }finally{
+  pendingFollows.delete(author);followVersion++;updateFollow()
+ }
+}
+$('videoFollow').onclick=()=>changeFollow(playerAuthor);
+$('authorFollow').onclick=()=>changeFollow(who);
+$('videoBell').onclick=()=>changeFollow(playerAuthor,true);
+$('authorBell').onclick=()=>changeFollow(who,true);
 $('onlyFollowing').onclick=()=>{onlyFollowing=!onlyFollowing;limit=12;closeMenus();render()};
 function visibilityButton(v){
  const b=btn('',()=>{togglePreference(hidden,v.id);paint()},'reaction visibility');
@@ -1511,36 +1652,22 @@ function inSection(v,people){
  return (!who||v.author===who)&&(page!=='fav'||prefs[v.id]?.fav)&&(page!=='recent'||prefs[v.id]?.time)
 }
 function markMatches(el,value,q){
- const text=value.toLowerCase();
- let pos=0,i;
- while((i=text.indexOf(q,pos))!==-1){
-  if(i>pos)el.append(value.slice(pos,i));
-  const m=document.createElement('mark');
-  m.textContent=value.slice(i,i+q.length);
-  el.append(m);pos=i+q.length
- }
- if(pos<value.length)el.append(value.slice(pos))
+ const m=document.createElement('mark');
+ m.textContent=value.slice(0,q.length);
+ el.append(m);
+ if(value.length>q.length)el.append(value.slice(q.length))
 }
 function suggest(rows,people,q){
  closeSuggestions();
  if(!q)return;
  const matches=new Map();
- function add(raw,type){
-  const value=raw.trim(),k=value.toLowerCase(),i=k.indexOf(q);
-  if(i<0||matches.has(k))return;
-  matches.set(k,{value,type,rank:k===q?0:i===0?1:2})
- }
  for(const v of rows){
-  add(displayName(v.author),'Автор');
-  if(people)continue;
-  add(v.title,'Название');
-  const info=videoTags(v);
-  for(const [character,source] of info.pairs){
-   if(character)add(character,'Персонаж');
-   if(source)add(source,'Источник')
+  for(const [field,kind] of searchFields(v,people)){
+   for(const value of prefixParts(field,q)){
+    const k=value.toLowerCase(),type=value===field.trim()?kind:'Слово';
+    if(!matches.has(k)||matches.get(k).type==='Слово')matches.set(k,{value,type,rank:k===q?0:1})
+   }
   }
-  for(const t of info.legacy)add(t,'Тег');
-  for(const w of v.title.split(/\s+/))if(w.length>1)add(w,'Слово')
  }
  const list=[...matches.values()].sort((a,b)=>a.rank-b.rank||a.value.length-b.value.length||collation.compare(a.value,b.value)).slice(0,8);
  if(!list.length)return;
@@ -1620,8 +1747,8 @@ let a=document.createElement('article'),t=btn('',()=>watch(v),'tile');
 if(v.tg_post){t.className='tile channelTile';decoratePost(t,v)}else{
 t.setAttribute('aria-label','Смотреть '+v.title);t.innerHTML='<video muted playsinline preload="metadata"></video><span>▶</span>';
 let p=t.firstChild;p.muted=true;p.onloadedmetadata=()=>{if(isFinite(p.duration))t.lastChild.textContent=Math.floor(p.duration/60)+':'+String(Math.floor(p.duration%60)).padStart(2,'0');const pos=prefs[v.id]?.pos;if(pos>0&&p.duration>pos){const line=document.createElement('i');line.className='progress';line.style.width=(pos/p.duration*100)+'%';t.append(line)}};p.dataset.src=v.src+'#t=0.1';if(lazy)lazy.observe(p);else p.src=p.dataset.src;}
-let d=document.createElement('div'),h=btn('',()=>watch(v),'headline'),m=document.createElement('small');m.textContent=v.category;h.textContent=v.title;h.onclick=()=>watch(v);
-let f=btn('',()=>change(v,'fav',true),'side');setIcon(f,'bookmark',prefs[v.id]?.fav?'Убрать из избранного':'В избранное');f.classList.toggle('on',!!prefs[v.id]?.fav);f.setAttribute('aria-pressed',String(!!prefs[v.id]?.fav));let by=document.createElement('div');by.className='byline';by.append(btn(displayName(v.author),()=>navigate('authors',v.author),'link'),m);d.className='caption';d.append(h,by,cardStats(v));
+let d=document.createElement('div'),h=btn('',()=>watch(v),'headline'),m=document.createElement('small');m.textContent=formatCategory(v);h.textContent=v.title;h.onclick=()=>watch(v);
+let f=btn('',()=>change(v,'fav',true),'side');setIcon(f,'bookmark',prefs[v.id]?.fav?'Убрать из избранного':'В избранное');f.classList.toggle('on',!!prefs[v.id]?.fav);f.setAttribute('aria-pressed',String(!!prefs[v.id]?.fav));let by=document.createElement('div');by.className='byline';by.append(btn(displayName(v.author),()=>navigate('authors',v.author),'link'),m);d.className='caption';d.append(h);const tags=cardTags(v);if(tags)d.append(tags);d.append(by,cardStats(v));
 if(page==='concealed'){
  const restore=btn('',()=>{togglePreference(hidden,v.id);render()},'restore');
  setIcon(restore,'eye','Вернуть видео');restore.append('Вернуть');d.append(restore)
@@ -1663,7 +1790,7 @@ function authorBlock(v){
  const caption=document.createElement('span');
  caption.className='creatorText';
  const category=document.createElement('small');
- category.textContent=v.category;
+ category.textContent=formatCategory(v);
  caption.append(name,category);
  b.append(avatar,caption);
  $('details').replaceChildren(b);playerAuthor=v.author;updateFollow();
@@ -1808,7 +1935,7 @@ async function setupOwner(){
  $('author').setAttribute('list','authorNames');
  installCharacters();
 $('category').replaceChildren(...categories.map(c=>new Option(c,c)));
-$('category').value=categories[0];
+$('category').value=categories[0];initType();
  owner=true;
 
  accountState();
