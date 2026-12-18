@@ -496,7 +496,7 @@ const $=id=>document.getElementById(id),cloud=!!(PROJECT_URL||PUBLIC_KEY),base=P
 let owner=false,expiry,db,items=[],urls=[],token='',preview='',busy=false;
 const key='am2.'+(base||'local'),prefKey=key+'.personal.'+(window.Telegram?.WebApp?.initDataUnsafe?.user?.id||'guest'),categories=['Анимации','Арты'];
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(prefKey)||localStorage.getItem(key)||'{}')}catch{}
-$('mode').textContent=cloud?'Приватный канал · v0.8.7':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
+$('mode').textContent=cloud?'Приватный канал · v0.8.8':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
 
 function msg(s=''){$('status').textContent=s;if(s)window.scrollTo(0,0)}
 function error(e){msg(e.name==='QuotaExceededError'?'Недостаточно места. Попробуй файл поменьше.':e.message||'Не удалось сохранить данные')}
@@ -526,7 +526,7 @@ const t=await r.text();return t?JSON.parse(t):null}
 let channel=0;
 function denyCatalog(reason){
  channel=0;items=[];profiles.clear();coverCache.clear();avatarCache.clear();trail.length=0;
- profilesReady=false;avatarsReady=false;who='';page='all';ratingView=null;
+ profilesReady=false;avatarsReady=false;who='';page='all';sortField=null;reverseSort=false;updateSort();ratingView=null;
  $('player').pause();$('player').removeAttribute('src');$('player').load();
  $('channelOpen').replaceChildren();$('grid').replaceChildren();
  selectedTag=null;searchFilters=[];drawFilters();
@@ -729,7 +729,8 @@ function categoryName(raw){
 }
 const fields={date:'Дата',views:'Просмотры',rating:'Рейтинг',likes:'Нравится',duration:'Длительность',name:'Название'};
 let sortField=null, reverseSort=false;
-const sortButtons=[];
+let page='all',who='',limit=12;
+const sortButtons=[],allSortButtons=[];
 const sortBox=$('sortBox'), sortMenu=$('sort'), sortTrigger=$('sortTrigger');
 const categoryButtons=[],filter=$('filter'),search=$('search'),suggestions=$('suggestions');
 let activeSuggestion=-1;
@@ -791,6 +792,14 @@ function updateCategory(){
 }
 updateCategory();
 function updateSort(){
+ const available=page==='all'?allSortButtons.filter(b=>b.field!=='name'):allSortButtons;
+ if(sortButtons.length!==available.length){
+  sortButtons.splice(0,sortButtons.length,...available);
+  sortMenu.replaceChildren(...sortButtons.map(b=>b.control))
+ }
+ if(sortField&&!sortButtons.some(b=>b.field===sortField)){
+  sortField=null;reverseSort=false
+ }
  $('sortTitle').textContent=fields[sortField]||'Сортировка';
  $('sortArrow').textContent='';
  sortTrigger.classList.toggle('selected',!!sortField);
@@ -816,8 +825,8 @@ for(const [field,title] of Object.entries(fields)){
  });
  const arrow=document.createElement('span');arrow.className='direction';
  arrow.setAttribute('aria-hidden','true');
- control.append(arrow);$('sort').append(control);
- sortButtons.push({field,control,arrow});
+ control.append(arrow);
+ allSortButtons.push({field,control,arrow});
 }
 showSort(false);updateSort();
 // У постов время уже в каталоге. Для старых MP4 запоминаем метаданные по URL файла.
@@ -996,7 +1005,6 @@ function setIcon(el,name,label){
  el.title=label;el.setAttribute('aria-label',label)
 }
 
-let page='all',who='',limit=12;
 const titles={all:'Видеотека',authors:'Авторы',fav:'Избранное',recent:'История',concealed:'Скрытые видео',muted:'Скрытые авторы'};
 function persist(){try{localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{msg('Не удалось сохранить историю')}}
 function go(id,name=''){closeMenus();selectedTag=null;searchFilters=[];page=id;who=name;limit=12;$('search').value=$('filter').value='';sortField=null;reverseSort=false;updateSort();render()}
