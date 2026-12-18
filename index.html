@@ -471,7 +471,7 @@ const $=id=>document.getElementById(id),cloud=!!(PROJECT_URL||PUBLIC_KEY),base=P
 let owner=false,expiry,db,items=[],urls=[],token='',preview='',busy=false;
 const key='am2.'+(base||'local'),prefKey=key+'.personal.'+(window.Telegram?.WebApp?.initDataUnsafe?.user?.id||'guest'),categories=['Анимации','Арты'];
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(prefKey)||localStorage.getItem(key)||'{}')}catch{}
-$('mode').textContent=cloud?'Приватный канал · v0.8.4':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
+$('mode').textContent=cloud?'Приватный канал · v0.8.5':'Локальный тест · Видео видны только здесь. Сохрани оригиналы.';
 
 function msg(s=''){$('status').textContent=s;if(s)window.scrollTo(0,0)}
 function error(e){msg(e.name==='QuotaExceededError'?'Недостаточно места. Попробуй файл поменьше.':e.message||'Не удалось сохранить данные')}
@@ -687,6 +687,7 @@ const directions={
  views:['Сначала больше','Сначала меньше'],
  likes:['Сначала больше лайков','Сначала меньше лайков'],
  rating:['Сначала лучшие','Сначала худшие'],
+ duration:['Сначала длинные','Сначала короткие'],
  name:['А → Я','Я → А']
 };
 const collation=new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
@@ -694,7 +695,7 @@ const fmt=new Intl.NumberFormat('ru-RU');
 function categoryName(raw){
  return /^(арт|арты|art|arts)$/i.test(String(raw).trim())?'Арты':'Анимации';
 }
-const fields={date:'По дате',views:'По открытиям',likes:'По лайкам',rating:'По рейтингу',name:'По названию'};
+const fields={date:'Дата',views:'Просмотры',rating:'Рейтинг',likes:'Нравится',duration:'Длительность',name:'Название'};
 let sortField=null, reverseSort=false;
 const sortButtons=[];
 const sortBox=$('sortBox'), sortMenu=$('sort'), sortTrigger=$('sortTrigger');
@@ -787,11 +788,61 @@ for(const [field,title] of Object.entries(fields)){
  sortButtons.push({field,control,arrow});
 }
 showSort(false);updateSort();
+// У постов время уже в каталоге. Для старых MP4 запоминаем метаданные по URL файла.
+const mediaTimes=new Map(),probing=new Set();
+let timeQueue=[],timeRefresh,timeStart;
+function durationOf(v){
+ const n=v.tg_post?v.tg_duration:mediaTimes.get(v.src);
+ return Number.isFinite(n)&&n>0?n:null
+}
+function sortingTime(){
+ return current==='catalog'&&sortField==='duration'&&!authorList()&&page!=='recent'
+}
+function cacheTime(src,n){
+ if(!src||!Number.isFinite(n)||n<=0||mediaTimes.get(src)===n)return;
+ mediaTimes.set(src,n);
+ if(sortingTime()&&!timeRefresh)timeRefresh=setTimeout(()=>{
+  timeRefresh=null;
+  if(sortingTime())render()
+ },350)
+}
+function queueTimes(rows){
+ clearTimeout(timeStart);
+ timeQueue=[];
+ if(!sortingTime())return;
+ for(const v of rows)if(!v.tg_post&&v.src&&!mediaTimes.has(v.src)&&!probing.has(v.src))timeQueue.push(v.src);
+ // Дать видимым карточкам первыми прочитать длительность. Затем проверить и следующие страницы.
+ if(timeQueue.length)timeStart=setTimeout(probeTimes,450)
+}
+function probeTimes(){
+ while(sortingTime()&&probing.size<2&&timeQueue.length){
+  const src=timeQueue.shift();
+  if(mediaTimes.has(src)||probing.has(src))continue;
+  probing.add(src);
+  const p=document.createElement('video');
+  function finish(){
+   clearTimeout(timer);
+   p.onloadedmetadata=p.onerror=null;
+   if(!mediaTimes.has(src))mediaTimes.set(src,null);
+   p.removeAttribute('src');p.load();
+   probing.delete(src);probeTimes()
+  }
+  const timer=setTimeout(finish,8000);
+  p.muted=true;p.preload='metadata';
+  p.onloadedmetadata=()=>{cacheTime(src,p.duration);finish()};
+  p.onerror=finish;p.src=src
+ }
+}
 function sorted(rows,field,last){
  const sign=last?-1:1;
  return rows.sort((a,b)=>{
   if(field==='name')return sign*collation.compare(a.title,b.title);
   if(field==='date')return sign*(Date.parse(b.created_at)-Date.parse(a.created_at))||sign*String(b.id).localeCompare(String(a.id));
+  if(field==='duration'){
+   const x=durationOf(a),y=durationOf(b);
+   if(x==null||y==null)return Number(x==null)-Number(y==null);
+   return sign*(y-x)
+  }
   const k=field==='rating'?'average':field;
   if(a[k]==null||b[k]==null)return Number(a[k]==null)-Number(b[k]==null);
   return sign*(b[k]-a[k]) || (field==='rating'?(b.votes||0)-(a.votes||0):0);
@@ -1034,11 +1085,11 @@ function prefixParts(raw,q){
 function searchFields(v,people){
  const fields=[[displayName(v.author),'Автор']];
  if(people)return fields;
- fields.push([v.title,'Название']);
+ fields.push([v.title,'']);
  const {pairs,legacy}=videoTags(v);
- for(const [character,source] of pairs)fields.push([character,'Персонаж'],[source,'Источник']);
+ for(const [character,source] of pairs)fields.push([character,'Тег'],[source,'Тег']);
  for(const text of legacy)fields.push([text,'Тег']);
- if(v.animation_type)fields.push([v.animation_type,'Тип']);
+ if(v.animation_type)fields.push([v.animation_type,'Тег']);
  return fields
 }
 function matchesQuery(v,people,q){
@@ -1660,24 +1711,43 @@ function markMatches(el,value,q){
 function suggest(rows,people,q){
  closeSuggestions();
  if(!q)return;
- const matches=new Map();
+ const matches=new Map(),leadingWords=new Set();
+ const keyOf=s=>s.trim().replace(/\s+/gu,' ').normalize('NFC').toLowerCase();
  for(const v of rows){
-  for(const [field,kind] of searchFields(v,people)){
-   for(const value of prefixParts(field,q)){
-    const k=value.toLowerCase(),type=value===field.trim()?kind:'Слово';
-    if(!matches.has(k)||matches.get(k).type==='Слово')matches.set(k,{value,type,rank:k===q?0:1})
+  for(const [field,type] of searchFields(v,people)){
+   const parts=prefixParts(field,q);
+   if(!parts.length)continue;
+   const whole=keyOf(field);
+   // Первое слово уже видно в полной подсказке автора или тега.
+   if(type&&whole.startsWith(q)){
+    const first=whole.match(/^[\p{L}\p{M}\p{N}]+(?=\s)/u);
+    if(first)leadingWords.add(first[0])
+   }
+   for(const value of parts){
+    // Для названий предлагаем слова, а при вводе фразы сохраняем продолжение.
+    if(!type&&/^[\p{L}\p{M}\p{N}]+$/u.test(q)&&/\s/u.test(value))continue;
+    const k=keyOf(value),full=whole===k;
+    const score=(type==='Автор'?2:type?1:0)+(full&&type?3:0);
+    const prev=matches.get(k);
+    if(!prev||prev.score<score)matches.set(k,{value,type,score,rank:k===q?0:1})
    }
   }
  }
- const list=[...matches.values()].sort((a,b)=>a.rank-b.rank||a.value.length-b.value.length||collation.compare(a.value,b.value)).slice(0,8);
+ const list=[...matches.entries()]
+  .filter(([key,item])=>!leadingWords.has(key)||item.score>=3)
+  .map(([,item])=>item)
+  .sort((a,b)=>a.rank-b.rank||a.value.length-b.value.length||collation.compare(a.value,b.value)).slice(0,8);
  if(!list.length)return;
  for(const [i,{value,type}] of list.entries()){
-  const option=document.createElement('div'),label=document.createElement('span'),kind=document.createElement('small');
+  const option=document.createElement('div'),label=document.createElement('span');
   option.id='suggestion-'+i;
   option.setAttribute('role','option');option.setAttribute('aria-selected','false');
-  kind.textContent=type;
   markMatches(label,value,q);
-  option.append(label,kind);
+  option.append(label);
+  if(type){
+   const kind=document.createElement('small');
+   kind.textContent=type;option.append(kind)
+  }
   option.onmousedown=e=>e.preventDefault();
   option.onclick=()=>{
    selectedTag=null;search.value=value;limit=12;closeSuggestions();render();search.blur?.()
@@ -1734,6 +1804,7 @@ let rows=filtered(people,q);
 if(typing||!suggestions.hidden)suggest(rows,people,q);
 if(page==='recent')rows.sort((a,b)=>prefs[b.id].time-prefs[a.id].time);
 else if(!people)sorted(rows,sort,reverseSort);
+queueTimes(rows);
 lazy?.disconnect();coverObserver?.disconnect();g.replaceChildren();
 if(people){let m=new Map();for(let v of rows)m.set(v.author,(m.get(v.author)||0)+(hidden.has(v.id)?0:1));rows=[...m].sort((a,b)=>b[1]-a[1])}
 $('count').textContent=(people?'Авторов':'Видео')+' · '+rows.length;
@@ -1746,7 +1817,7 @@ if(people){let b=btn('',()=>navigate('authors',v[0]),'person');b.innerHTML='<str
 let a=document.createElement('article'),t=btn('',()=>watch(v),'tile');
 if(v.tg_post){t.className='tile channelTile';decoratePost(t,v)}else{
 t.setAttribute('aria-label','Смотреть '+v.title);t.innerHTML='<video muted playsinline preload="metadata"></video><span>▶</span>';
-let p=t.firstChild;p.muted=true;p.onloadedmetadata=()=>{if(isFinite(p.duration))t.lastChild.textContent=Math.floor(p.duration/60)+':'+String(Math.floor(p.duration%60)).padStart(2,'0');const pos=prefs[v.id]?.pos;if(pos>0&&p.duration>pos){const line=document.createElement('i');line.className='progress';line.style.width=(pos/p.duration*100)+'%';t.append(line)}};p.dataset.src=v.src+'#t=0.1';if(lazy)lazy.observe(p);else p.src=p.dataset.src;}
+let p=t.firstChild;p.muted=true;p.onloadedmetadata=()=>{cacheTime(v.src,p.duration);if(isFinite(p.duration))t.lastChild.textContent=Math.floor(p.duration/60)+':'+String(Math.floor(p.duration%60)).padStart(2,'0');const pos=prefs[v.id]?.pos;if(pos>0&&p.duration>pos){const line=document.createElement('i');line.className='progress';line.style.width=(pos/p.duration*100)+'%';t.append(line)}};p.dataset.src=v.src+'#t=0.1';if(lazy)lazy.observe(p);else p.src=p.dataset.src;}
 let d=document.createElement('div'),h=btn('',()=>watch(v),'headline'),m=document.createElement('small');m.textContent=formatCategory(v);h.textContent=v.title;h.onclick=()=>watch(v);
 let f=btn('',()=>change(v,'fav',true),'side');setIcon(f,'bookmark',prefs[v.id]?.fav?'Убрать из избранного':'В избранное');f.classList.toggle('on',!!prefs[v.id]?.fav);f.setAttribute('aria-pressed',String(!!prefs[v.id]?.fav));let by=document.createElement('div');by.className='byline';by.append(btn(displayName(v.author),()=>navigate('authors',v.author),'link'),m);d.className='caption';d.append(h);const tags=cardTags(v);if(tags)d.append(tags);d.append(by,cardStats(v));
 if(page==='concealed'){
@@ -1885,7 +1956,7 @@ if(v.tg_post){
  p.removeAttribute('src');p.load();decoratePost($('channelOpen'),v,true);actions(v);return
 }
 const reuse=from&&p.src===v.src&&p.readyState>0&&!p.error; p.onplaying=()=>countPlayback(state);p.onplay=()=>{let a=prefs[v.id]??={};a.time=Date.now();persist()};
-p.onloadedmetadata=()=>{if(from){
+p.onloadedmetadata=()=>{cacheTime(v.src,p.duration);if(from){
  const time=from.pos;if(time>0&&time<p.duration)p.currentTime=time
 }else{const pos=prefs[v.id]?.pos;if(pos>3&&pos<p.duration-3)p.currentTime=pos}};
 if(!reuse)p.src=v.src;else if(from.pos>0&&from.pos<p.duration)p.currentTime=from.pos;
